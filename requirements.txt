@@ -1,0 +1,14 @@
+affine==3.0.1
+biopython==1.88
+matplotlib==3.11.2
+numpy==2.5.4
+pandas==3.1.0
+planetary-computer==1.0.0
+pyproj==3.8.0
+pyshp==2.3.1
+pystac-client==0.9.1
+rasterio==1.5.2
+scikit-learn==1.9.1
+scipy==1.18.1
+shapely==2.2.0
+statsmodels==0.15.0
