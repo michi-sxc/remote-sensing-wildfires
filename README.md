@@ -7,7 +7,7 @@ Public re-analysis registration on OSF: [osf.io/ghfcv](https://osf.io/ghfcv/) (p
 
 Studies done in the field show that birds respond strongly to the severity of wildfires. However, most surveys don't include more than one or a few fires. I tested whether citizen-science data from eBird, and Landsat Collection 2 burn severity maps (RdNBR) can recreate those patterns across an entire region. I did this first using the GBIF eBird extract (for small tests, because the project wasn't approved then), and then in an OSF-registered re-analysis with the complete checklists (+ important survey effort) from the eBird Basic Dataset (EBD).
 
-![Workflow and study design](figures/report/f0_workflow.png)
+![Workflow and study design](figures/f0_workflow.png)
 
 ---
 
