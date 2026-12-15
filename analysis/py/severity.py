@@ -1,7 +1,6 @@
-"""Everything related to Landsat burn severity validation (R1) and map-error correction (misclassification SIMEX).
-Compares the 72 index/composite/offset variants against CBI plots, checks bird results across variants,
-and estimates how much map misclassification attenuates H3.
-"""
+"""Landsat burn severity validation (R1) and the map-error correction (misclassification SIMEX).
+72 index/composite/offset variants against the CBI plots, the bird results across variants, and how
+much the misclassification attenuates H3."""
 import json
 import os
 import sys
@@ -33,7 +32,7 @@ R1_CUTS = [1.25, 2.25]  # CBI thresholds (Miller & Thode 2007)
 R1_HARM = {"none": None, "ols": R1_OLS, "rma": R1_RMA}
 
 
-# R1 Part A: CBI field plot validation
+# R1 Part A: CBI field plots, the closest thing to ground truth we have
 def shards(out):
     return [f for f in [out, *sorted(out.parent.glob(f"{out.stem}.shard*.csv"))] if f.exists()]
 
@@ -114,7 +113,7 @@ def extract(p, out):
 
 
 def firesev():
-    # New_ID has lots of 0s so key by layer+FID instead; unnamed plots get grouped by year+tile
+    # New_ID is mostly 0s, so key by layer+FID instead. unnamed plots group by year+tile
     p = pd.DataFrame(json.loads((R1_PILOT / "cbi_plots.json").read_text()))
     p = p[p.CBI.notna() & p.Fireyear.between(1999, 2013)].copy()
     p["plot"] = p.layer.astype(str) + "_" + p.FID.astype(str)
@@ -482,7 +481,7 @@ def index(pre, post, name, offset):
 
 
 def test():
-# rerun H2 & H3 for every index/offset/harmonization combo using Part A thresholds; gave some weird results - TESTING
+# rerun everything with every index/offset/harmonization combo. gave weird results, still TESTING
     from pyproj import Transformer
     from rasterio.features import geometry_mask
     from scipy.stats import spearmanr
@@ -549,7 +548,7 @@ def test():
           f" H2 {'ROBUST' if h2_ok else 'NOT ROBUST'}")
 
 
-# map accuracy and misclassification SIMEX
+# map accuracy and the misclassification SIMEX, i.e. how much of H3 is just map error
 MAP_H3 = ROOT / "data" / "processed" / "fire_h3h4"
 MAP_NBR = R1_OUT / "nbr"
 MAP_OUT = ROOT / "data" / "processed" / "fire_maperr"

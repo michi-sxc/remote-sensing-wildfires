@@ -1,7 +1,5 @@
-"""Re-analysis with the full eBird Basic Dataset (complete checklists + effort covariates).
-Handles building the matched forest-ring zones, loading the raw EBD dumps, running E1-E4, and the post-hoc checks.
-Set EBD_OUT to point at a different folder if doing a dry run.
-"""
+"""Re-analysis with the full EBD (complete checklists + effort covariates). matched forest rings, the
+raw dumps, E1-E4 and the post-hoc checks all live here. set EBD_OUT to dry-run into another folder."""
 import argparse
 import gzip
 import io
@@ -38,7 +36,7 @@ GROUPS = {
     "bbwo": {"Picoides arcticus"},
 }
 
-# field-calibrated RdNBR cutoffs (CBI 1.25 / 2.25)
+# RdNBR cutoffs calibrated against field CBI 1.25 / 2.25
 MODERATE, HIGH = 0.166, 0.762
 # below this pre-fire NBR is basically water or bare rock, where RdNBR explodes
 NBR_WATER = 0.05
@@ -51,7 +49,7 @@ SAMPLING_COLUMNS = [
 ]
 
 
-# fire geometries & zones
+# fire geometries + zones
 
 def load_fires():
     features = json.loads((H3_DIR / "fires.geojson").read_text())["features"]
@@ -151,7 +149,7 @@ def raster_value(array, geotransform, lon, lat):
     return values
 
 
-# reading raw EBD files
+# reading the raw EBD dumps
 
 def text_files(folder):
     # find all .txt files (plain, zipped or gzipped)
@@ -281,7 +279,7 @@ def load_ebd(folder):
     print(f"wrote {OUT / 'checklists_ebd.csv'} ({len(checklists)} rows)")
 
 
-# filtering & covariates
+# filtering + covariates. this is where the messy rows die.
 
 def checklist_table(max_distance_km):
     fires = load_fires()
@@ -408,7 +406,7 @@ def add_severity(df, window=3, era_thresholds=False):
     return df.assign(s1=value, sev=severity_class)
 
 
-# models (E1-E4)
+# the models (E1-E4). E1 burn vs ring, E2 severity, E3 paired fires, E4 dose-response.
 
 @dataclass
 class Estimate:
@@ -437,7 +435,7 @@ def fit_logit(df, outcome, fixed_effects, terms):
     fe = pd.concat(fixed_effects, axis=1)
     fe = fe.loc[:, fe.std() > 0]
     if fe.shape[1] > 1 and len(fixed_effects) > 1:
-        # quick Gram rank check; drop exact collinear FE cols via QR if needed (fixes E3-B)
+        # quick Gram rank check. exact collinear FE cols get dropped via QR if needed (fixes E3-B)
         arr = fe.to_numpy(float)
         if np.linalg.matrix_rank(arr.T @ arr) < fe.shape[1]:
             _, r_mat, piv = qr(arr, mode="economic", pivoting=True)
@@ -610,7 +608,7 @@ def effort_shift(df):
 
 
 def holm(pvalues):
-# Holm correction; treat NaN p-values as 1 so sorting works
+# Holm correction. NaN p-values count as 1 so the sort doesn't break
     pvalues = {name: (1.0 if p != p else p) for name, p in pvalues.items()}
     ordered = sorted(pvalues.items(), key=lambda kv: kv[1])
     adjusted, running_max = {}, 0.0
@@ -620,7 +618,7 @@ def holm(pvalues):
     return {name: adjusted[name] for name in pvalues}
 
 
-# main run
+# main run. does everything in order and prints holds/fails at the end.
 
 def run():
     print(f"EBD analysis in {OUT}")
@@ -735,7 +733,7 @@ def run():
     effort_shift(within_5km)
 
 
-# selftest and fake EBD generator
+# selftest + the fake EBD generator, so the loader can be tested without the real dumps.
 
 def simulated_checklists(with_severity_effects):
 # synthetic checklists with planted effects (+0.8 inside x after, +1.0 high x after)
@@ -872,7 +870,7 @@ def build_mock():
     print(f"mock EBD: {len(sampling)} checklists, {len(species)} species records -> {raw / 'ebd_mock.zip'}")
 
 
-# post-hoc audit checks
+# post-hoc audits, run after the numbers are in
 
 def samples():
     within_5km = checklist_table(5.0)
@@ -1243,6 +1241,26 @@ def event_csv():
 
 
 
+def west_sensitivity():
+    """Post hoc sensitivity check of E2/E3 using western-only CBI moderate thresholds (222 and 241 vs 166)."""
+    global MODERATE, HIGH
+    inside_1km = checklist_table(1.0)
+    inside_1km = inside_1km[inside_1km.zone == "inside"].reset_index(drop=True)
+    saved = (MODERATE, HIGH)
+    try:
+        for mod_thr, label in [(0.222, "222/762 (western US all)"), (0.241, "241/762 (western US Y=1)")]:
+            MODERATE, HIGH = mod_thr, 0.762
+            e2 = add_severity(inside_1km, window=3)
+            e3 = e3_sample(e2)
+            print(f"\nWestern-only threshold sensitivity: {label}")
+            for outcome in ("open", "canopy"):
+                report(f"E2 {outcome}", fit_e2(e2, outcome), "high_after")
+            report("E3-A open", fit_e2(e3, "open"), "high_after")
+            report("E3-A canopy", fit_e2(e3, "canopy"), "high_after")
+    finally:
+        MODERATE, HIGH = saved
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -1256,10 +1274,11 @@ def main():
     commands.add_parser("explore", help="E3 at other scales and H4 on complete checklists")
     commands.add_parser("attack", help="post hoc checks behind the reported numbers")
     commands.add_parser("event", help="year-by-year estimates as a table for the report figure")
+    commands.add_parser("west_sensitivity", help="E2/E3 sensitivity check with western-only moderate thresholds")
     boot_cmd = commands.add_parser("boot", help="pairs cluster bootstrap over 1° cells")
     boot_cmd.add_argument("draws", nargs="?", type=int, default=499, help="number of draws (default 499)")
     args = parser.parse_args()
-    if args.command in ("explore", "attack", "event", "boot"):
+    if args.command in ("explore", "attack", "event", "boot", "west_sensitivity"):
         warnings.filterwarnings("ignore")  # convergence warnings can just be ignored, these are not results
 
     if args.command == "selftest":
@@ -1278,6 +1297,8 @@ def main():
         attack()
     elif args.command == "event":
         event_csv()
+    elif args.command == "west_sensitivity":
+        west_sensitivity()
     elif args.command == "boot":
         boot(args.draws)
 

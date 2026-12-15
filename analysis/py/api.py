@@ -1,8 +1,5 @@
-"""For reproducibility, every data request is managed through this API caller.
-For my own paper, I used offline data, but for ease of access the codebase was rewritten so it can be re-compiled easier.
-The pipeline was modified so most data entry points point to this script (and also make it more modular). 
-This doesn't read the rasters (still in each respective module), it only gets the raw bytes, JSON etc...
-"""
+"""Every data request goes through here, so a rerun asks for the same things in the same order.
+Rasters are not read here, only the raw bytes, json etc. those stay in their own modules."""
 import json
 import time
 import urllib.error
@@ -44,7 +41,7 @@ def catalog():
 
 
 def sign(href):
-    """Small helper to sign a PC assset URL before rasterio."""
+    """Small helper to sign a PC asset URL before rasterio."""
     import planetary_computer
     return planetary_computer.sign(href)
 
@@ -66,7 +63,7 @@ def landsat_items(cat, bbox, year):
 
 def mtbs_features(where, fields="fire_id,fire_name,year,ig_date,acres,dnbr_offst,high_threshold,latitude,longitude",
                   batch=10, offset=0.0005):
-    """Gives MTBS features that match ArcGIS "where" clause as pages object ids."""
+    """Gives MTBS features that match ArcGIS "where" clause as paged object ids."""
     ids = json_get(MTBS, {"where": where, "returnIdsOnly": "true", "f": "json"}).get("objectIds", []) # JSON helper done with DeepSeek
     feats = []
     for k in range(0, len(ids), batch):

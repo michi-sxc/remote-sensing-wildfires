@@ -1,4 +1,4 @@
-# 2020-2022 confirmation tests (H1, H2, placebos). I merged this from individual 3-liners from testing to one coherent python script (done by DeepSeek).
+# 2020-2022 confirmation tests (H1, H2, placebos). was a pile of 3-liners from testing, merged into one script with DeepSeek. the header still said python, it's R now.
 
 here <- dirname(normalizePath(sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1])))
 source(file.path(here, "common.R"))

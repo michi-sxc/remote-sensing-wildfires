@@ -1,5 +1,5 @@
-# Helpers and shares paths for the other R files
-# Reads the frozen tables in data/processed/ and only writes to data/processed_R/.
+# helpers + shared paths for the other R files. source it at the top.
+# reads the frozen tables in data/processed/ and writes only to data/processed_R/, never the old ones.
 
 .script_path <- function() {
   a <- commandArgs(FALSE)
@@ -69,7 +69,7 @@ h3_terms <- function(d) {
   d[]
 }
 
-# cluster-robust vcov matching statsmodels' cov_type='cluster'
+# cluster-robust vcov, same as statsmodels' cov_type='cluster'
 cluster_vcov <- function(m, cluster, df_correction = TRUE) {
   X <- model.matrix(m)
   mu <- fitted(m)
@@ -83,7 +83,7 @@ cluster_vcov <- function(m, cluster, df_correction = TRUE) {
   V
 }
 
-# H3 logit with fire-period FEs and 1-deg clustered SEs
+# H3 logit, fire-period FEs and 1-deg clustered SEs
 fit3 <- function(d, outcome, df_correction = TRUE) {
   d <- h3_terms(d)
   d[, nuniq := uniqueN(get(outcome)), by = fp]

@@ -1,6 +1,5 @@
-"""Pulls the fire perimeters, Landsat severity and GBIF bird counts.
-Used for both the 2012-2019 pilot and the 2020-2022 confirmation set (switch between them with FIRE_OUT, FIRE_YEARS and FIRE_LC_YEAR).
-"""
+"""Pulls fire perimeters, Landsat severity and GBIF bird counts. serves both the 2012-2019 pilot and
+the 2020-2022 confirmation, switch with FIRE_OUT / FIRE_YEARS / FIRE_LC_YEAR."""
 
 import json
 import os
@@ -18,7 +17,7 @@ from api import catalog, gbif_search, landsat_items, mtbs_features, sign
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 os.environ.update(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR", GDAL_HTTP_MAX_RETRY="4", GDAL_HTTP_RETRY_DELAY="3",
                   CPL_VSIL_CURL_ALLOWED_EXTENSIONS=".TIF,.tif")
-# defaults are for the pilot; confirmation sets these env vars to 2020-2022 / 2019
+# defaults are the pilot run. confirmation overrides these to 2020-2022 / 2019
 OUT = Path(os.environ.get("FIRE_OUT") or Path(__file__).resolve().parents[2] / "data" / "processed" / "fire_pilot")
 Y0, Y1 = map(int, os.environ.get("FIRE_YEARS", "2012,2019").split(","))
 LC_YEAR = int(os.environ.get("FIRE_LC_YEAR", "2010"))
@@ -145,7 +144,7 @@ def severity():
     cat = catalog()
     fc = json.loads((OUT / "fires.geojson").read_text())
     want = OUT / "fires_evaluable.txt"
-    if want.exists():  # skip fires that don't have enough bird data anyway
+    if want.exists():  # skip fires with no bird data anyway
         keep = set(want.read_text().split())
         fc["features"] = [f for f in fc["features"] if f["properties"]["fire_id"] in keep]
     out = OUT / "fire_severity.csv"

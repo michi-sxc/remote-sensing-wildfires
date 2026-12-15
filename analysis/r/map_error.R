@@ -1,12 +1,12 @@
-# Map accuracy, SIMEX checks and more stats
-# Uses plot_classes.csv and .npz rasters from Python. Commands: accuracy, selftest, simex, boot, area, report.
+# map accuracy, SIMEX and some other stats
+# reads plot_classes.csv + the .npz rasters python wrote. commands: accuracy, simex, boot, area, report.
 
 .this_dir <- function() {
   cand <- character(0)
   a <- commandArgs(FALSE)
   f <- grep("^--file=", a, value = TRUE)
   if (length(f)) cand <- c(cand, dirname(normalizePath(sub("^--file=", "", f[1]))))
-  for (i in seq_len(sys.nframe())) {  # allow sourcing without running CLI
+  for (i in seq_len(sys.nframe())) {  # sourcing this shouldn't run the CLI
     of <- sys.frame(i)$ofile
     if (!is.null(of)) cand <- c(cand, dirname(normalizePath(of)))
   }
@@ -21,13 +21,13 @@ LABELS <- c("low", "moderate", "high")
 OUTCOMES <- c("open", "canopy")
 FRACTIONAL <- c(0.5, 1.0, 1.5, 2.0)
 INTEGER <- c(1.0, 2.0, 3.0)
-H3_THR <- c(316, 640)  # H3 cutoffs
+H3_THR <- c(316, 640)  # H3 thresholds, RdNBR x1000
 
-# confusion matrices & accuracy
+# confusion matrices + accuracy
 plot_frames <- function() {
   p <- file.path(PROC, "fire_maperr", "plot_classes.csv")
   if (!file.exists(p)) {
-    stop("missing frozen plot_classes.csv; build it once with analysis/map_error.py accuracy")
+    stop("missing frozen plot_classes.csv; build it once with analysis/py/severity.py accuracy")
   }
   fread(p)
 }
@@ -100,7 +100,7 @@ accuracy <- function() {
   invisible(rbindlist(rows))
 }
 
-# tiny .npy/.npz reader so we can pull affine transforms & rasters directly from Python's files
+# tiny npy/npz reader, so the affine transform and the rasters come straight out of python's files
 
 .npy_read <- function(con) {
   magic <- readBin(con, "raw", 6)
@@ -141,7 +141,7 @@ accuracy <- function() {
   out
 }
 
-# map H3 checklists to their 90m raster cells
+# drop each H3 checklist into its 90m cell
 h3_data <- function(mask_water = TRUE) {
   c <- fread(file.path(PROC, "fire_h3h4", "checklists.csv"))
   c <- c[richness >= 1]
@@ -180,7 +180,7 @@ h3_data <- function(mask_water = TRUE) {
   list(c = c, units = units, ucls = ucls)
 }
 
-# SIMEX helpers (matrix power P^lam, returns NULL if fractional power goes negative)
+# SIMEX bits. matrix power P^lam, NULL when a fractional power goes negative
 mpow <- function(P, lam) {
   if (abs(lam - round(lam)) < 1e-12) {
     k <- as.integer(round(lam))
@@ -223,7 +223,7 @@ relabel <- function(c, ucls, units) {
   d
 }
 
-# plain GLM point estimates (SIMEX only needs the mean across B draws)
+# plain GLM point estimates, SIMEX only uses the mean over the B draws
 fit_point <- function(d, outcome) {
   d <- d[!is.na(sev)]
   d <- h3_terms(d)
@@ -345,7 +345,7 @@ selftest <- function(B = 20) {
   invisible(ok)
 }
 
-# single joint bootstrap draw (1-deg cells + validation fires)
+# one joint bootstrap draw: 1-deg cells and validation fires together
 rep_once <- function(s, h, f, B = 5) {
   set.seed(7003L + s)
   c <- h$c; units <- h$units; ucls <- h$ucls
@@ -414,7 +414,7 @@ boot <- function(reps = 100, B = 5, workers = max(1L, parallel::detectCores() - 
   invisible(res)
 }
 
-# error-adjusted area shares
+# area shares after the error adjustment
 area <- function() {
   P <- error_matrix(picotte_matrix())
   fc <- sf::st_read(file.path(PROC, "fire_h3h4", "fires.geojson"), quiet = TRUE)

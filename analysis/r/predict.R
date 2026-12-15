@@ -1,6 +1,6 @@
-# Predict test (WIP: add Appendix A.2) checks if adding burn severity improves checklist AUC.
+# does burn severity actually improve checklist AUC. WIP: Appendix A.2 still missing.
 # `selftest` or `run`.
-# corrected and debugged with DeepSeek
+# DeepSeek helped debug this. trust the tests, not me.
 
 here <- dirname(normalizePath(sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1])))
 source(file.path(here, "common.R"))
@@ -21,7 +21,7 @@ read_predict <- function() {
 
 logit_share <- function(k, n) log((k + 0.5) / (n - k + 0.5))
 
-# build design matrix (keeps training years-since reference levels on test fires)
+# design matrix. test fires keep the training reference levels for years-since
 design <- function(d, severity, share, since_levels = NULL) {
   X <- list(const = rep(1, nrow(d)), log_rich = d$log_rich)
   sv <- if (is.null(since_levels)) sort(unique(d$since))[-1] else since_levels
@@ -34,7 +34,7 @@ design <- function(d, severity, share, since_levels = NULL) {
   as.data.frame(X, check.names = FALSE)
 }
 
-# line up test columns with training design (missing cols -> 0)
+# line test columns up with the training design, missing ones become 0
 align_cols <- function(Xte, cols) {
   out <- matrix(0, nrow(Xte), length(cols), dimnames = list(NULL, cols))
   keep <- intersect(cols, names(Xte))
@@ -52,8 +52,8 @@ fit_predict <- function(train, test, outcome, severity, share_train, share_test)
   plogis(drop(Xte %*% m$coefficients))
 }
 
-# Mann-Whitney AUC (matches sklearn). Tiny ~0.0001 diff vs Python comes from exact ties
-# on identical covariates that float rounding splits in statsmodels.
+# Mann-Whitney AUC, matches sklearn. the ~0.0001 gap vs python is ties on identical covariates
+# that float rounding splits differently in statsmodels
 auc_binary <- function(y, p) {
   r <- rank(p, ties.method = "average")
   n1 <- sum(y == 1); n0 <- sum(y == 0)
@@ -65,7 +65,7 @@ logloss <- function(y, p) {
   -mean(y * log(p) + (1 - y) * log(1 - p))
 }
 
-# leave-one-fire-out CV predictions
+# leave-one-fire-out predictions
 leave_one_fire_out <- function(c, outcome, when, use_share) {
   d <- copy(c[period == when])
   s_tr <- NULL; s_te <- NULL; share_of <- NULL; share_mean <- NA_real_

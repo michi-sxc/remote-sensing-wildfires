@@ -1,7 +1,5 @@
-"""Spatial robustness checks (R3: rings, salvage logging, 270/450m smoothing),
-post-fire vegetation recovery (R4), and sampling/era-threshold checks (R5).
-All commands are listed in the dispatch dict at the bottom.
-"""
+"""Spatial robustness checks (R3: rings, salvage logging, 270/450m smoothing), post-fire recovery
+(R4), and the sampling/era-threshold checks (R5). commands are in the dispatch dict at the bottom."""
 import json
 import sys
 import time
@@ -181,7 +179,7 @@ def cell_of(p):
     return f"{int(np.floor(p['latitude']))}_{int(np.floor(p['longitude']))}"
 
 
-# R3: spatial checks
+# R3: spatial checks. rings, logging, smoothing.
 def h3_report(c, label):
     for outcome in ("open", "canopy"):
         r, n, f = fit3(c, outcome)
@@ -322,7 +320,7 @@ def t3():
         print(f"   {s}: fires {len(g)}, with any harvest {int((g.harvest_share > 0).sum())}, median {g.harvest_share.median():.3f},"
               f" 90th pct {g.harvest_share.quantile(0.9):.3f}, max {g.harvest_share.max():.3f}; salvage/sanitation max {g.salvage_share.max():.3f};"
               f" fires at >= 0.05: {int((g.harvest_share >= 0.05).sum())}")
-    # H1 dropping logged fires
+    # H1: same thing, but logged fires dropped
     fires, b = load_birds()
     clean = hv.index[hv.harvest_share < 0.05]
     print("\nT3a H1 without fires with harvested share >= 0.05:")
@@ -704,7 +702,7 @@ def test():
     c.to_csv(R4_OUT / "r4b_checklists.csv", index=False)
 
 
-# R5: era thresholds, road bias & paired places
+# R5: era thresholds, road bias and paired places
 def rasters():
     return {fid: np.load(R1 / "nbr" / f"{fid}.npz") for fid in fires()}
 

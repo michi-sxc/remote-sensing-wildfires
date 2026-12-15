@@ -1,6 +1,6 @@
-# eBird Basic Dataset models (E1-E4) use the checklists_ebd.csv extract.
-# can be run directly with `run`, `selftest`, or individual tests (E1, E2, E3, E4, controls).
-# merged and made somewhat presentable with DeepSeek from originally 12+ r files
+# eBird models E1-E4, run off the checklists_ebd.csv extract.
+# `run`, `selftest`, or one test at a time (E1-E4, controls).
+# was 12+ separate r files. merged into this with DeepSeek, so some of it is still weird.
 
 here <- dirname(normalizePath(sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1])))
 source(file.path(here, "common.R"))
@@ -35,7 +35,7 @@ say <- function(...) {
   if (!is.null(.LOG_FILE)) cat(txt, "\n", sep = "", file = .LOG_FILE, append = TRUE)
 }
 
-# tiny .npy/.npz reader for Python's saved rasters
+# tiny npy/npz reader, because R has nothing that reads python's rasters
 
 read_npy <- function(path) {
   con <- file(path, "rb")
@@ -55,12 +55,12 @@ read_npy <- function(path) {
   fortran <- grepl("'fortran_order': *True", hdr)
   kind <- sub("^[<>=|]([a-zA-Z]).*$", "\\1", descr)
   size <- as.integer(sub("^[<>=|][a-zA-Z]([0-9]+)$", "\\1", descr))
-  if (identical(kind, "U")) return(NULL)       # skip string arrays
+  if (identical(kind, "U")) return(NULL)       # string arrays, not needed here
   n <- if (length(shape)) prod(shape) else 1L
   vals <- if (kind == "b") {
     as.logical(readBin(con, "integer", n = n, size = 1, signed = FALSE))
   } else if (kind %in% c("i", "u") && size == 8L) {
-    # read low 32 bits of int64 (EPSG codes fit fine)
+    # low 32 bits of int64, EPSG codes fit fine
     tmp <- readBin(con, "integer", n = 2L * n, size = 4, endian = "little", signed = kind == "i")
     tmp[seq.int(1L, length(tmp), by = 2L)]
   } else if (kind %in% c("i", "u")) {
@@ -119,7 +119,7 @@ fires_table <- function(fires) {
   }))
 }
 
-# checklist filtering & effort covariates
+# checklist filtering + effort covariates
 checklist_table <- function(max_distance_km, fires) {
   f <- fires_table(fires)
   x <- fread(file.path(PROC, "fire_ebd", "checklists_ebd.csv"),
@@ -147,7 +147,7 @@ checklist_table <- function(max_distance_km, fires) {
     !is.na(x$observers) & x$observers <= 10
   x <- x[passes & !no_effort]
 
-  # dedup shared checklists
+  # dedup shared checklists, same group is one row
   m <- regexpr("[0-9]+", x$event)
   x[, event_number := NA_real_]
   x[which(m > 0), event_number := as.numeric(regmatches(event, m)[m > 0])]
@@ -190,7 +190,7 @@ checklist_table <- function(max_distance_km, fires) {
   x[]
 }
 
-# forest ring mask
+# matched forest ring mask
 in_matched_ring <- function(df) {
   matched <- rep(FALSE, nrow(df))
   ii <- which(df$zone == "ring")
@@ -223,7 +223,7 @@ to_utm <- function(lon, lat, epsg) {
   list(x = x, y = y)
 }
 
-# boxcar sum matching scipy uniform_filter
+# boxcar sum, matches scipy's uniform_filter
 box_sum <- function(m, w) {
   if (w <= 1) return(m)
   h <- (w - 1L) %/% 2L
@@ -239,7 +239,7 @@ box_sum <- function(m, w) {
   s
 }
 
-# attach 270m RdNBR severity
+# stick 270m RdNBR severity onto the rows
 add_severity <- function(df, fires, window = 3, era_thresholds = FALSE) {
   d <- copy(df)
   limits <- NULL
@@ -289,7 +289,7 @@ add_severity <- function(df, fires, window = 3, era_thresholds = FALSE) {
   d[]
 }
 
-# E1-E4 models
+# the models themselves
 dummies <- function(f) {
   f <- factor(f)
   if (nlevels(f) == 1L) {
@@ -309,7 +309,7 @@ drop_constant_fire_periods <- function(df, outcome) {
   d[keep_fp == TRUE]
 }
 
-# cluster-robust vcov matching statsmodels
+# cluster-robust vcov, matching statsmodels
 cluster_vcov_X <- function(X, y, mu, cluster, df_correction = TRUE) {
   w <- mu * (1 - mu)
   bread <- tryCatch(solve(crossprod(X, X * w)), error = function(e) NULL)
@@ -607,7 +607,7 @@ run <- function() {
 
   within_5km <- checklist_table(5, fires)
 
-  # sanity check: GBIF linkage rate
+  # sanity check: how many events actually link back to GBIF
   raw_events <- fread(file.path(PROC, "fire_ebd", "checklists_ebd.csv"),
                       select = "SAMPLING EVENT IDENTIFIER", showProgress = FALSE)
   known <- unique(c(within_5km$event, raw_events[["SAMPLING EVENT IDENTIFIER"]]))

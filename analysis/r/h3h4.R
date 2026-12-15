@@ -1,5 +1,5 @@
-# R version of H3 (local severity) and H4 (trait gradient). Python equivalent is in the git, 
-# but found some weird model bugs, documented in test()
+# R version of H3 (local severity) + H4 (trait gradient). the python one is in the git, it had
+# weird model bugs that are written up in test()
 
 here <- dirname(normalizePath(sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1])))
 source(file.path(here, "common.R"))
@@ -9,7 +9,7 @@ CANOPY <- c(2484591, 9581157, 2484879, 6092651, 2482800)
 WOOD   <- c(2477774, 9543753, 9192501)
 WATER  <- c(9761484, 5232437, 9537647, 2481798, 2475472)
 
-# H3
+# H3, local severity
 test3 <- function() {
   c <- read_checklists()
   both <- c[, .(n = uniqueN(period)), by = fire_id]
@@ -43,7 +43,7 @@ test3 <- function() {
   }
 }
 
-# H4
+# H4, trait gradient
 read_jsonl <- function(path) {
   stream_in(file(path), simplifyDataFrame = FALSE, verbose = FALSE)
 }

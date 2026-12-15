@@ -1,4 +1,4 @@
-# s1 uses bife bias correction and not exact clogit.
+# s1 uses bife bias correction, not exact clogit. don't expect identical numbers.
 
 here <- dirname(normalizePath(sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1])))
 source(file.path(here, "common.R"))
@@ -210,11 +210,11 @@ s3 <- function() {
     est = c(0.342, -0.239, 0.422, -0.244, 1.032, -0.459, 0.398),
     lo = c(0.186, -0.518, 0.155, -0.547, 0.616, -0.676, 0.122),
     hi = c(0.573, -0.092, 0.646, 0.123, 1.448, -0.243, 0.466),
-    source = c("CONFIRMATION_RESULTS.md", "CONFIRMATION_RESULTS.md", "review_checks.py h2fixed",
-               "review_checks.py h2fixed", "H3H4_RESULTS.md", "H3H4_RESULTS.md", "H3H4_RESULTS.md")
+    source = c("confirm", "confirm", "checks.h2fixed",
+               "checks.h2fixed", "test3", "test3", "test4")
   )
   extra <- data.table(test = "time-deepening (canopy, yrs 3-5 minus 1-2)", est = 0.134,
-                      lo = -0.025, hi = 0.264, source = "CONFIRMATION_RESULTS.md")
+                      lo = -0.025, hi = 0.264, source = "confirm")
 
   for (fam in list(tests, rbind(tests, extra))) {
     r <- copy(fam)
@@ -228,7 +228,7 @@ s3 <- function() {
   }
 }
 
-# S4: odds ratios & predicted probs
+# S4: odds ratios + predicted probs
 s4 <- function() {
   cat("S4 odds ratios (exp of log-odds effects):\n")
   rows <- data.table(

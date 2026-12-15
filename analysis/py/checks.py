@@ -1,6 +1,5 @@
-"""All the sanity checks, unit tests, post-hoc audits and review checks in one place.
-Basically everything I ran to double-check the numbers after the main scripts finished (see the CLI dict at the bottom for command names).
-"""
+"""Sanity checks, unit tests, post-hoc audits and review checks, all in one file. this is what I ran
+after the main scripts to double-check the numbers. command names are in the CLI dict at the bottom."""
 import contextlib
 import hashlib
 import io
@@ -33,7 +32,7 @@ REVIEW_OUT = PROC / "fire_review"  # review functions just print to stdout
 EBIRD = "4fa7b334-ce0d-4e88-aaae-2e0c138d049e"
 
 
-# pilot positive controls and power
+# pilot positive controls + power
 rng = np.random.default_rng(2012)  # keep its own RNG so it doesn't interfere with other steps
 
 
@@ -112,8 +111,11 @@ def h3_checklists():
 
 def e2_severity(c):
     """Attaches the E2 270m field-calibrated severity classes (keeping the old H3 classes in sev_h3)."""
-    sys.path.insert(0, str(ROOT / "osf"))
-    import ebd
+    try:
+        import ebd
+    except ImportError:
+        sys.path.insert(0, str(ROOT / "osf"))
+        import ebd
     e = c.rename(columns={"lon": "LONGITUDE", "lat": "LATITUDE"})
     s = ebd.add_severity(e)
     return c.assign(sev_h3=c.sev, sev=s.sev.to_numpy(), s1=s.s1.to_numpy())
@@ -354,11 +356,12 @@ def snapshot():
     for k, v in stages.items():
         print(f"   {k}: {v:,}")
     print(f"distinct queries (fire x geometry x year): {len(best):,}; records, largest count per query: {total:,}")
-    pd.DataFrame([{"datasetKey": EBIRD, "title": "eBird Observation Dataset", "count": total}]).to_csv(
-        ROOT / "osf" / "gbif_derived_dataset.csv", index=False)
+    if (ROOT / "osf").exists():
+        pd.DataFrame([{"datasetKey": EBIRD, "title": "eBird Observation Dataset", "count": total}]).to_csv(
+            ROOT / "osf" / "gbif_derived_dataset.csv", index=False)
 
 
-# extra checks added during manuscript reviews
+# extra checks, added while the reviews were coming in
 def holm(p):
     """Holm step-down adjustment for a {name: p} dict."""
     names = sorted(p, key=p.get)
@@ -477,7 +480,7 @@ def pvalues():
     print(f"\nwaterbird control: {original_delta(c, 'water', 'ref').median():+.3f} with waterbirds in the reference, "
           f"{original_delta(c, 'water', 'ref_nowater').median():+.3f} without (waterbirds are {share:.1%} of the reference)")
 
-    # compare normal-approx Holm p vs bootstrap/Wald p across the 7 main tests
+    # normal-approx Holm p vs bootstrap/Wald p, all 7 main tests
     approx = {"H1 open": 0.0005318, "H1 canopy": 0.02786, "H2 open": 0.001374, "H2 canopy": 0.57,
               "H3 open": 1.16e-06, "H3 canopy": 3.247e-05, "H4": 5.751e-06}   # from s3
     boot = dict(approx)
@@ -491,7 +494,7 @@ def pvalues():
     for name in approx:
         print(f"   {name:10s} {approx[name]:.2g} -> {ha[name]:.3g}   |   {boot[name]:.2g} -> {hb[name]:.3g}")
 
-    # E-family check using E2 canopy's pairs cluster bootstrap
+    # E-family check, reusing E2 canopy's pairs cluster bootstrap
     draws = pd.read_csv(PROC / "fire_ebd" / "boot_draws.csv")
     e = {"E1 open": 4.6e-08, "E1 canopy": 3.1e-11, "E4 open": 0.093, "E4 canopy": 0.91, "E2 open": 1.6e-16,
          "E2 canopy": 0.012789, "E3-A open": 5.6e-06, "E3-B open": 1.0}   # from EBD run log
@@ -535,7 +538,7 @@ def water():
         print(f"   H2 {g:6s} registered {rho(deltas[g], registered)} | rebuilt {rho(deltas[g], shares[False])} | "
               f"without water {rho(deltas[g], shares[True])}")
 
-    # separate the water mask effect from the era-specific threshold effect
+    # keep the water mask effect apart from the era-specific threshold effect
     pa = pd.read_csv(r5.R1 / "r1_validation.csv")
     pa = pa[(pa.scale == "30 m") & (pa.composite == "median") & (pa.harmonise == "none")].set_index(["index", "offset"])
     pc = pd.read_csv(r5.R1 / "r1_partc.csv")
@@ -573,7 +576,7 @@ def edge():
              for k, f in fires.items()}
     c = pd.read_csv(H3_OUT / "checklists.csv")
     x, y = to(c.lon.to_numpy(float), c.lat.to_numpy(float))
-    # note: stored perimeter is simplified to ~200m, not raw MTBS
+    # stored perimeter is simplified to ~200m, not raw MTBS, so the edges are fuzzy
     c["inside"] = [polys[f].contains(Point(a, b)) for f, a, b in zip(c.fire_id, x, y)]
     c["metres_out"] = [0.0 if i else polys[f].boundary.distance(Point(a, b)) for f, a, b, i in zip(c.fire_id, x, y, c.inside)]
     known = set(pd.read_csv(PROC / "fire_ebd" / "checklists_ebd.csv", usecols=["SAMPLING EVENT IDENTIFIER"])["SAMPLING EVENT IDENTIFIER"])
@@ -770,7 +773,7 @@ def h2fixed():
     print("seven-test Holm with bootstrap or Wald p:", {n: f"{hb[n]:.3g}" for n in approx})
 
 
-# quick unit tests for the core math helpers
+# quick unit tests for the math helpers. cheap to run, catch the stupid stuff.
 TESTS = []
 
 

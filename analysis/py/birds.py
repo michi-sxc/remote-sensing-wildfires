@@ -1,7 +1,5 @@
-"""Main bird analysis script: holds H3/H4, the 2020-2022 confirmation tests, R2 stats checks,
-leave-one-fire-out prediction, the Fontaine & Kennedy comparison and the phylogeny regression.
-Check the dict at the bottom for the subcommands.
-"""
+"""The bird analysis: H3/H4, the 2020-2022 confirmation, R2 checks, leave-one-fire-out prediction,
+Fontaine & Kennedy, and the phylogeny regression. subcommands are in the dict at the bottom."""
 import html
 import io
 import json
@@ -33,7 +31,7 @@ LIT_OUT = ROOT / "data" / "processed" / "fire_lit"
 R1_OUT = ROOT / "data" / "processed" / "fire_r1"
 
 
-# H3 and H4
+# H3 + H4, the two main bird results. the rest of the file mostly pokes at them.
 OPEN = [2490935, 2490936, 5231459, 5230861, 5229743]
 CANOPY = [2484591, 9581157, 2484879, 6092651, 2482800]
 WOOD = [2477774, 9543753, 9192501]
@@ -331,7 +329,7 @@ def h3_selftest():
     print(f"H4 self-test: planted positive -> Spearman {spearmanr(resp, dens)[0]:+.2f} over {len(resp)} species")
 
 
-# confirmation tests (2020-2022)
+# the 2020-2022 confirmation, out of sample on purpose
 CONFIRM_GROUPS = {
     "canopy": [2484591, 9581157, 2484879, 6092651, 2482800],
     "open": [2490935, 2490936, 5231459, 5230861, 5229743],
@@ -514,8 +512,8 @@ def r2_checklists():
 
 
 def _group_ll(X, y, b):
-    # exact conditional logit log-likelihood in log space via DP.
-    # statsmodels' ConditionalLogit hits Python's recursion limit on big fire-periods, and linear space underflowed.
+    # exact conditional logit log-likelihood in log space, with a DP. statsmodels' ConditionalLogit hits
+    # python's recursion limit on big fire-periods, and linear space underflowed.
     if y.sum() > len(y) / 2:  # flip y if more than half are 1s so the DP loop is shorter
         X, y = -X, 1 - y
     k = int(y.sum())
@@ -716,15 +714,15 @@ def s2():
 def s3():
     from scipy.stats import norm
     tests = [  # H2 uses the fixed 660 threshold values here
-        ("H1 open", 0.342, 0.186, 0.573, "CONFIRMATION_RESULTS.md"),
-        ("H1 canopy", -0.239, -0.518, -0.092, "CONFIRMATION_RESULTS.md"),
-        ("H2 open", 0.422, 0.155, 0.646, "review_checks.py h2fixed"),
-        ("H2 canopy", -0.244, -0.547, 0.123, "review_checks.py h2fixed"),
-        ("H3 open", 1.032, 0.616, 1.448, "H3H4_RESULTS.md"),
-        ("H3 canopy", -0.459, -0.676, -0.243, "H3H4_RESULTS.md"),
-        ("H4", 0.398, 0.122, 0.466, "H3H4_RESULTS.md"),
+        ("H1 open", 0.342, 0.186, 0.573, "confirm"),
+        ("H1 canopy", -0.239, -0.518, -0.092, "confirm"),
+        ("H2 open", 0.422, 0.155, 0.646, "checks.h2fixed"),
+        ("H2 canopy", -0.244, -0.547, 0.123, "checks.h2fixed"),
+        ("H3 open", 1.032, 0.616, 1.448, "test3"),
+        ("H3 canopy", -0.459, -0.676, -0.243, "test3"),
+        ("H4", 0.398, 0.122, 0.466, "test4"),
     ]
-    extra = ("time-deepening (canopy, yrs 3-5 minus 1-2)", 0.134, -0.025, 0.264, "CONFIRMATION_RESULTS.md")
+    extra = ("time-deepening (canopy, yrs 3-5 minus 1-2)", 0.134, -0.025, 0.264, "confirm")
     for fam in (tests, tests + [extra]):
         r = pd.DataFrame(fam, columns=["test", "est", "lo", "hi", "source"])
         r["p"] = 2 * norm.sf(np.abs(r.est) / ((r.hi - r.lo) / 3.92))
@@ -933,7 +931,7 @@ def predict_run():
     (PRED_OUT / "results.json").write_text(json.dumps(out, indent=1))
 
 
-# Fontaine & Kennedy (2012) comparison
+# Fontaine & Kennedy (2012), the literature check: real effects should look similar in their data.
 LIT = ROOT / "data" / "raw" / "literature" / "fontaine_kennedy_2012"
 LIT_TREATMENTS = ["high", "lowmod", "thin", "thin_burn"]  # Appendix C columns
 LIT_FOCAL = {**{k: "open" for k in OPEN}, **{k: "canopy" for k in CANOPY}, **{k: "woodpecker" for k in WOOD}}
@@ -1247,7 +1245,7 @@ def lit_selftest():
     print(f"Wilson 15/20: {p:.2f} ({lo:.3f} to {hi:.3f}); reference 0.531 to 0.888")
 
 
-# PGLS phylogeny check
+# PGLS phylogeny check, because related species aren't independent observations.
 def species_table():
     s = pd.read_csv(H3_OUT / "h4_species.csv", index_col=0)
     t = traits(list(s.index))

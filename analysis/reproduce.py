@@ -17,16 +17,25 @@ ANALYSIS = ROOT / "analysis" / "py"
 RDIR = ROOT / "analysis" / "r"
 PLOGS = ROOT / "data" / "processed" / "logs"
 RLOGS = ROOT / "data" / "processed_R" / "logs"
-PLOGS.mkdir(parents=True, exist_ok=True)
-RLOGS.mkdir(parents=True, exist_ok=True)
 
 RERUN = os.environ.get("RERUN") == "1"
 SLOW = os.environ.get("SLOW") == "1"
 
 CANDIDATES = [os.environ.get("RSCRIPT"), r"C:\Program Files\R\R-4.5.2\bin\Rscript.exe", "Rscript"]
-RSCRIPT = next((p for p in CANDIDATES if p and (p == "Rscript" or Path(p).exists())), None)
-if RSCRIPT is None:
-    sys.exit("Rscript not found. Set RSCRIPT to the full path.")
+def _find_rscript():
+    import shutil
+    for p in CANDIDATES:
+        if not p:
+            continue
+        if p == "Rscript":
+            if shutil.which("Rscript"):
+                return "Rscript"
+        elif Path(p).exists():
+            return p
+    return None
+
+RSCRIPT = _find_rscript()
+HAS_DATA = (ROOT / "data" / "processed" / "fire_h3h4" / "checklists.csv").exists()
 
 
 def show(path, patterns):
@@ -42,41 +51,47 @@ def show(path, patterns):
     print("\n".join(lines) if lines else "   (nothing matched)")
 
 
-def run(cmd, log, patterns, force=False):
+def run(cmd, log, patterns, force=False, needs_data=True):
     tag = " ".join(str(c) for c in cmd[1:])
     if log.exists() and not force:
         print(f"   stored: {tag}")
         show(log, patterns)
         return
+    if needs_data and not HAS_DATA:
+        print(f"   skipped (data/processed not present; see README.md): {tag}")
+        return
     print(f"-> {tag}", flush=True)
     result = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
-    log.write_text(result.stdout, encoding="utf-8")
-    if result.stderr.strip():
-        (log.with_suffix(".err.txt")).write_text(result.stderr, encoding="utf-8")
     if result.returncode != 0:
         print(result.stdout[-2000:])
         print(result.stderr[-2000:], file=sys.stderr)
         raise SystemExit(f"{tag} failed")
+    log.parent.mkdir(parents=True, exist_ok=True)
+    log.write_text(result.stdout, encoding="utf-8")
+    if result.stderr.strip():
+        (log.with_suffix(".err.txt")).write_text(result.stderr, encoding="utf-8")
     show(log, patterns)
 
 
-def py(script, *args, log, patterns=(), slow=False):
+def py(script, *args, log, patterns=(), slow=False, needs_data=True):
     if slow and not SLOW:
         show(PLOGS / log, patterns)
         return
-    run([PY, str(ANALYSIS / script), *map(str, args)], PLOGS / log, patterns, force=RERUN)
+    run([PY, str(ANALYSIS / script), *map(str, args)], PLOGS / log, patterns, force=RERUN, needs_data=needs_data)
 
 
 def r(script, *args, log, patterns=(), slow=False):
     if slow and not SLOW:
-        print(f"   slow step skipped: {script} {' '.join(map(str, args))} (SLOW=1 to run)")
         show(RLOGS / log, patterns)
         return
-    run([RSCRIPT, str(RDIR / script), *map(str, args)], RLOGS / log, patterns, force=RERUN)
+    if RSCRIPT is None:
+        print(f"   skipped (Rscript not found): {script} {' '.join(map(str, args))}")
+        return
+    run([RSCRIPT, str(RDIR / script), *map(str, args)], RLOGS / log, patterns, force=RERUN, needs_data=True)
 
 
 print("Python, merged files")
-py("checks.py", "tests", log="checks_tests.txt", patterns=("PASS", "passed"))
+py("checks.py", "tests", log="checks_tests.txt", patterns=("PASS", "passed"), needs_data=False)
 py("birds.py", "test3", log="birds_test3.txt", patterns=("H3 open", "H3 canopy", "high_after", "V3 placebo", "->"))
 py("birds.py", "test4", log="birds_test4.txt", patterns=("H4:", "Spearman", "median response", "without wetland"))
 py("birds.py", "confirm", log="birds_confirm.txt", patterns=("fires listed", "evaluable", "H1", "H2", "V1", "V2", "VERDICT"))

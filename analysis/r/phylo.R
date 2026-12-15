@@ -1,4 +1,4 @@
-# PGLS check on H4 using the saved Open Tree of Life subtree (h4_tree.json).
+# PGLS check on H4, using the saved Open Tree of Life subtree (h4_tree.json).
 
 here <- dirname(normalizePath(sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1])))
 source(file.path(here, "common.R"))
@@ -13,7 +13,7 @@ read_h4 <- function() {
   s
 }
 
-# Grafen branch lengths (rho = 1) from topology, is actually compatible with previuos py version
+# grafen branch lengths (rho = 1) from topology. matches the python version, which surprised me
 grafen_vcv <- function(newick, labels) {
   tr <- read.tree(text = newick)
   keep <- tr$tip.label[tr$tip.label %in% names(labels)]

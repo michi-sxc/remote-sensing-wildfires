@@ -1,6 +1,6 @@
-# Compares my eBird species responses with the Fontaine & Kennedy (2012) field meta-analysis.
-# Uses the saved crosswalk.csv so it doesn't hit GBIF. Pass run, test, posthoc or selftest.
-# late addition, still needs further refinement (WIP)
+# my eBird species responses vs the Fontaine & Kennedy (2012) field meta-analysis.
+# reads the saved crosswalk.csv, so no GBIF calls. run, test, posthoc or selftest.
+# late addition, still half-baked in places
 
 here <- dirname(normalizePath(sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1])))
 source(file.path(here, "common.R"))
@@ -18,7 +18,7 @@ BY_HAND <- c("Cordilleran Flycatcher" = "Empidonax difficilis",
 LEFT_OUT <- c("Winter Wren" = "Troglodytes pacificus")   # sensitivity only
 SEED <- 20160; DRAWS <- 2000; GATE <- 20
 
-# minimal HTML parsing for the Appendix C tables
+# just enough HTML parsing for the Appendix C tables
 unescape_html <- function(x) {
   x <- gsub("&nbsp;", " ", x, fixed = TRUE)
   x <- gsub("&lt;", "<", x, fixed = TRUE)
@@ -89,7 +89,7 @@ our_names <- function() {
   setNames(n$name, as.character(n$sp_key))
 }
 
-# Spearman bootstrap (skip constant draws)
+# Spearman bootstrap, constant draws get skipped
 spearman_ci <- function(x, y, draws = DRAWS) {
   rho <- spearman(x, y)
   n <- length(x)
@@ -114,7 +114,7 @@ py_dict <- function(x) {
   paste0("{", paste(sprintf("'%s': %d", names(x), as.integer(x)), collapse = ", "), "}")
 }
 
-# Appendix C into a clean CSV (sanity-checking bold flags against CIs) - DeepSeeked
+# Appendix C -> clean CSV. bold flags checked against the CIs so they can't lie.
 extract <- function() {
   dir.create(OUT, recursive = TRUE, showWarnings = FALSE)
   fk <- effect_rows()
@@ -134,8 +134,8 @@ extract <- function() {
   }
 
   excl0 <- fk$lo > 0 | fk$hi < 0
-  rounding <- fk$bold & !excl0 & (fk$lo == 0 | fk$hi == 0)   # printed bold even though bound rounded to 0.00
-  unbolded <- !fk$bold & excl0                               # missed bold formatting in source table
+  rounding <- fk$bold & !excl0 & (fk$lo == 0 | fk$hi == 0)   # bold in the source even though the bound rounds to 0.00
+  unbolded <- !fk$bold & excl0                               # the source table forgot the bold here
   other <- (excl0 != fk$bold) & !rounding & !unbolded
   cat(sprintf(paste0("reading check (amended, see plan): bird rows with other than 5 cells %d; bold with a bound ",
                      "printed as 0.00 %d; not bold in the source although the interval excludes 0 %d; unexplained %d\n"),
@@ -159,7 +159,7 @@ extract <- function() {
   invisible(fk)
 }
 
-# manual fixes for a few 2012 names that differ from GBIF
+# hand fixes for the 2012 names that don't match GBIF
 our_key_of <- function(common, cw, key_of_name, sensitivity = FALSE) {
   if (common %in% names(BY_HAND)) return(unname(key_of_name[BY_HAND[[common]]]))
   if (common %in% names(LEFT_OUT)) {
@@ -172,7 +172,7 @@ our_key_of <- function(common, cw, key_of_name, sensitivity = FALSE) {
   as.character(as.integer(cw$gbif_key[idx]))
 }
 
-# high vs low severity species deltas (for C2)
+# high vs low severity deltas, feeds C2
 severity_deltas <- function() {
   cl <- fread(file.path(H3H4, "checklists.csv"))
   cl <- merge(cl, fread(file.path(H3H4, "checklist_prenbr.csv")),
@@ -340,7 +340,7 @@ test <- function() {
   invisible(NULL)
 }
 
-# post-hoc checks (same-species C1 vs C2, partial corr)
+# post-hoc: same species in C1 vs C2, partial correlation
 posthoc <- function() {
   set.seed(SEED + 1)
   fk <- read_lit("fk2012_birds.csv")

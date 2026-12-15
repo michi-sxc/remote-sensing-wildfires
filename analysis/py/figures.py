@@ -1,7 +1,6 @@
-"""Generates all figures for the report (PNG at 300 dpi + PDF into figures/report/).
-Run `figures.py all` or pass specific ones like `figures.py f0 f8`.
-Uses one consistent colorblind-safe palette across all plots (orange/vermillion = open-country, green = canopy, purple = woodpeckers, blue = waterbirds).
-"""
+"""All figures for the report: 300 dpi png + pdf into figures/report/. `figures.py all`, or name them
+one by one (`figures.py f0 f8`). one colorblind-safe palette everywhere: orange = open-country,
+green = canopy, purple = woodpeckers, blue = waterbirds."""
 import json
 import sys
 from pathlib import Path
@@ -18,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data" / "processed"
-FIG = ROOT / "figures" / "report"
+FIG = ROOT / "figures"
 
 INK, INK2, MUTED, GRID, AXIS = "#0b0b0b", "#52514e", "#898781", "#e1e0d9", "#c3c2b7"
 GROUP = {"open": "#d55e00", "canopy": "#009e73", "woodpecker": "#cc79a7", "water": "#0072b2"}
@@ -80,7 +79,7 @@ def f1():
             ax.fill(x, y, facecolor="#f6f5f2", edgecolor=AXIS, linewidth=0.5, zorder=1)
     # validation CBI plots
     p = pd.DataFrame(json.loads((DATA / "fire_pilot" / "cbi_plots.json").read_text()))
-    p = p[p.CBI.notna() & p.Fireyear.between(1999, 2013) & (p.lon < -100)]
+    p = p[p.CBI.notna() & p.Fireyear.between(1999, 2013) & (p.lon < -102)]
     import severity as r1_severity
     q = r1_severity.picotte()
     for d, lab in ((p, "CBI plots 1999–2013"), (q, "CBI plots 2014–2017")):
@@ -99,7 +98,7 @@ def f1():
         ax.plot(gx, gy, color=GRID, linewidth=0.4, zorder=0.5)
         bx, by = to_albers(lon, 30.6)
         if -2.4e6 < bx < -0.6e6:
-            ax.text(bx, 1.17e6, f"{abs(lon)}°W", ha="center", va="bottom", fontsize=6.5, color=MUTED)
+            ax.text(bx, 1.07e6, f"{abs(lon)}°W", ha="center", va="bottom", fontsize=6.5, color=MUTED)
     for lat in range(30, 51, 5):
         lon_ = np.linspace(-130, -95, 100)
         gx, gy = to_albers(lon_, np.full_like(lon_, lat))
@@ -118,7 +117,7 @@ def f1():
     ax.text(nx, ny + 135e3, "N", ha="center", va="bottom", fontsize=8, fontweight="bold", color=INK)
     ax.set_aspect("equal")
     ax.set_xlim(-2.45e6, -0.55e6)
-    ax.set_ylim(1.15e6, 3.25e6)
+    ax.set_ylim(1.05e6, 3.25e6)
     ax.axis("off")
     # legend size references
     handles, labels = ax.get_legend_handles_labels()
@@ -411,8 +410,8 @@ def f8():
           ("Exact conditional logit", (1.027, 0.612, 1.437), (-0.455, -0.697, -0.266)),
           ("Without logged checklists", (1.041, 0.616, 1.467), (-0.364, -0.611, -0.117)),
           ("Without water-like cells (post hoc)", (1.086, 0.687, 1.484), (-0.480, -0.718, -0.242)),
-          ("Places birded before and after (prespecified, unmasked)", (0.558, -0.044, 1.160), (-0.282, -0.622, 0.058)),
-          ("Places birded before and after (water-masked)", (0.634, 0.028, 1.239), (-0.268, -0.648, 0.111)),
+          ("Sites surveyed before and after (prespecified, unmasked)", (0.558, -0.044, 1.160), (-0.282, -0.622, 0.058)),
+          ("Sites surveyed before and after (water-masked)", (0.634, 0.028, 1.239), (-0.268, -0.648, 0.111)),
           ("Severity averaged, 270 m (water-masked)", (1.496, 1.091, 1.901), (-0.573, -0.985, -0.161)),
           ("Severity averaged, 450 m (water-masked)", (1.590, 1.367, 1.813), (-0.725, -1.271, -0.180))]
     for _, q in b.iterrows():
@@ -527,8 +526,10 @@ def f11():
         n, rho, lo, hi = stats[key]
         ax.grid(True)
         # rho subtitle under panel title
+        from decimal import Decimal, ROUND_HALF_UP
+        fmt2 = lambda v: f"{Decimal(str(float(v))).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP):+}"
         ax.set_title(title, loc="left", pad=15)
-        ax.text(0.0, 1.015, f"ρ = {float(rho):+.2f} ({float(lo):+.2f} to {float(hi):+.2f}), {n} tested species",
+        ax.text(0.0, 1.015, f"ρ = {fmt2(rho)} ({fmt2(lo)} to {fmt2(hi)}), {n} tested species",
                 transform=ax.transAxes, ha="left", va="bottom", fontsize=7, color=INK2)
     axs[0].set_ylabel("eBird species response (median Δ)")
     handles, labels = axs[0].get_legend_handles_labels()
@@ -817,7 +818,7 @@ def f14():
 # EBD estimates from run_log + audit
     rows = [("Burn–ring contrast (E1)", (0.960, 0.616, 1.304), (-0.512, -0.663, -0.361)),
             ("Local-severity effect (E2)", (2.575, 1.963, 3.186), (-0.946, -1.690, -0.201)),
-            ("Places birded before and after (E3)", (2.659, 1.512, 3.806), (-1.184, -2.760, 0.393)),
+            ("Sites surveyed before and after (E3)", (2.659, 1.512, 3.806), (-1.184, -2.760, 0.393)),
             ("E3, observers as random effects*", (2.721, 2.286, 3.157), None),
             ("GBIF checklists, same map*", (2.12, 1.61, 2.63), (-0.99, -1.48, -0.50))]
     ev = pd.read_csv(DATA / "fire_ebd" / "event_ebd.csv")
