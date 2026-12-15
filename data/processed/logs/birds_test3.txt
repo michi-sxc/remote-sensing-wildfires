@@ -1,0 +1,20 @@
+H3 sample: fires with checklists in both periods 95; after-fire checklists in high-severity pixels 3000
+   checklists by period and class: {('after', 'high'): 3000, ('after', 'low'): 13860, ('after', 'moderate'): 5244, ('before', 'high'): 1918, ('before', 'low'): 6511, ('before', 'moderate'): 2847}
+
+H3 open: checklists 33368, fires 95
+   high_after      +1.032 (95% +0.616 to +1.448)
+   moderate_after  +0.331 (95% +0.052 to +0.611)
+   high            +0.079 (95% -0.231 to +0.389)
+   moderate        -0.012 (95% -0.273 to +0.250)
+   log_rich        +1.723 (95% +1.611 to +1.835)
+   V3 placebo high_after +0.005 (95% -0.306 to +0.315), checklists 11228 -> ok
+   -> supported
+
+H3 canopy: checklists 33105, fires 94
+   high_after      -0.459 (95% -0.676 to -0.243)
+   moderate_after  +0.176 (95% -0.192 to +0.544)
+   high            +0.198 (95% -0.413 to +0.809)
+   moderate        -0.230 (95% -0.519 to +0.059)
+   log_rich        +1.515 (95% +1.285 to +1.745)
+   V3 placebo high_after +0.498 (95% +0.203 to +0.793), checklists 11164 -> ok
+   -> supported

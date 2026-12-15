@@ -1,0 +1,9 @@
+H4: species 114 (of 358 candidates; at least 8 fires each), fires 95
+   Spearman species response vs Habitat.Density +0.398 (95% +0.122 to +0.466) -> PASS
+   median response by Habitat.Density: {1: -0.208, 2: -0.049, 3: 0.022} | species per class {1: 37, 2: 53, 3: 24}
+   Trophic.Niche: Kruskal-Wallis p = 0.140; medians {'Granivore': 0.016, 'Invertivore': -0.119, 'Nectarivore': -0.011, 'Omnivore': -0.049}
+   Primary.Lifestyle: Kruskal-Wallis p = 0.039; medians {'Aerial': -0.007, 'Generalist': -0.056, 'Insessorial': -0.15, 'Terrestrial': -0.014}
+   Migration: Kruskal-Wallis p = 0.919; medians {1.0: -0.054, 2.0: -0.066, 3.0: -0.085}
+   without wetland and marine species (107): Spearman +0.461
+   strongest declines: 2487783 -1.13; 2494324 -0.91; 9533566 -0.75; 2493558 -0.64; 2482436 -0.62; 5228824 -0.61; 6092644 -0.60; 9630752 -0.58
+   strongest increases: 5231643 +0.85; 5231132 +0.47; 9606873 +0.31; 5231647 +0.30; 2495347 +0.24; 2480529 +0.15; 2497035 +0.14; 9685907 +0.13

@@ -1,0 +1,1350 @@
+start 2026-11-22 15:28:44
+   (skipped: build.py fires)
+   (skipped: build.py fires)
+   (skipped: confirm.py exclude)
+   (skipped: build.py birds)
+   (skipped: build.py severity)
+   (skipped: confirm.py birds)
+-> confirm.py evaluable
+kept fires with counts 109, evaluable 48
+
+   (skipped: confirm.py severity)
+[data\processed\fire_confirm\confirm_test_output.txt]
+fires listed 143; excluded by overlap rules 34; kept 109
+evaluable fires (>= 100 records per cell): 48 of 109 kept fires with counts
+   evaluable fires by year: {2020: 20, 2021: 19, 2022: 9}
+-> test.py 
+PC1: plots 3701 from 103 fires; Spearman RdNBR-CBI 0.68, dNBR-CBI 0.63 -> PASS
+
+PC2: evaluable fires 67 of 310 with any records; median bird records inside before 294, after 928
+   canopy: median Δ -0.200 (95% -0.303 to -0.035); share of fires with Δ < 0: 0.64
+   open: median Δ +0.397 (95% +0.189 to +0.462); share of fires with Δ < 0: 0.25
+   woodpecker: median Δ +0.355 (95% +0.089 to +0.538); share of fires with Δ < 0: 0.34
+   GCKI -0.63  BRCR +0.02  RBNU -0.30  TOWA -0.18  HAFL -0.16
+   MOBL +0.49  WEBL +0.13  HOWR +0.28  LAZB +0.54  OSFL -0.04
+   BBWO +0.66  ATTW +0.12  HAWO +0.14
+PC2 -> PASS
+
+DOSE: fires 67, high-severity share median 0.15; Spearman canopy Δ vs high share -0.19 (95% -0.43 to +0.04), half-width 0.24 -> FEASIBLE
+   open Δ vs high share: Spearman +0.33
+
+-> h3h4.py fires
+fires: 95 {'confirm': 48, 'pilot': 47}
+
+   (skipped: h3h4.py records)
+   (skipped: h3h4.py severity)
+-> h3h4.py checklists
+checklists 33725 with severity 33380 | by period {'after': 22317, 'before': 11408}
+
+   (skipped: r1_severity.py plots)
+   (skipped: r1_severity.py mtbs)
+-> r1_severity.py validate
+ne    median RdNBR   mtbs   4320    151  0.399    0.582     0.597  0.374     0.641         0.399         0.374         0.131     0.751
+ 90 m       rma    median RdNBR   mtbs   4320    151  0.399    0.582     0.597  0.374     0.641         0.399         0.374         0.131     0.751
+ 90 m       ols    median RdNBR   mtbs   4320    151  0.398    0.582     0.597  0.374     0.640         0.398         0.374         0.131     0.751
+ 30 m       rma    median RdNBR   none   4794    167  0.413    0.596     0.608  0.393     0.654         0.392         0.387         0.160     0.767
+ 30 m      none    median RdNBR   none   4794    167  0.413    0.596     0.608  0.393     0.655         0.392         0.386         0.160     0.767
+ 30 m       ols    median RdNBR   none   4794    167  0.413    0.596     0.608  0.394     0.654         0.391         0.388         0.160     0.767
+ 90 m      none    median   RBR   mtbs   4320    151  0.388    0.587     0.600  0.365     0.637         0.388         0.365         0.049     0.339
+ 90 m       rma    median   RBR   mtbs   4320    151  0.388    0.587     0.600  0.365     0.637         0.388         0.365         0.049     0.339
+ 30 m      none    median   RBR   none   4794    167  0.415    0.595     0.610  0.401     0.652         0.387         0.373         0.076     0.332
+
+product of the pilot CBI check (RdNBR, median, no offset, 3 x 3, no harmonisation):
+scale harmonise composite index offset  plots  fires  cv_R2  cv_RMSE  accuracy  kappa  spearman  cv_R2_common  kappa_common  thr_moderate  thr_high
+ 90 m      none    median RdNBR   none   4794    167  0.401    0.602     0.582  0.351     0.647         0.378          0.26         0.159      0.75
+
+products used for the bird tests (30 m pixel, median; H3: RdNBR no offset; H2: dNBR with offset):
+scale harmonise composite index offset  plots  fires  cv_R2  cv_RMSE  accuracy  kappa  spearman  cv_R2_common  kappa_common  thr_moderate  thr_high
+ 30 m      none    median  dNBR   none   4794    167  0.394    0.606     0.605  0.386     0.637         0.365         0.358         0.089     0.468
+ 30 m      none    median  dNBR   mtbs   4320    151  0.373    0.594     0.592  0.364     0.626         0.373         0.364         0.068     0.463
+ 30 m      none    median RdNBR   none   4794    167  0.413    0.596     0.608  0.393     0.655         0.392         0.386         0.160     0.767
+ 30 m      none    median RdNBR   mtbs   4320    151  0.414    0.574     0.605  0.382     0.650         0.414         0.382         0.166     0.762
+
+mean cv_R2_common by choice:
+   index {'RBR': 0.3729, 'RdNBR': 0.3854, 'dNBR': 0.3469}
+   composite {'median': 0.3803, 'pair': 0.3564}
+   offset {'mtbs': 0.3754, 'none': 0.3613}
+   scale {'30 m': 0.3741, '90 m': 0.3626}
+   harmonise {'none': 0.3686, 'ols': 0.368, 'rma': 0.3685}
+
+PRIMARY VARIANT for later work: {'index': 'RdNBR', 'composite': 'median', 'offset': 'mtbs', 'scale': '30 m', 'harmonise': 'none'} cv_R2 on common plots 0.414 (all its plots 0.414)
+
+   (skipped: r1_severity.py plots2)
+-> r1_severity.py validate2
+    0.339
+ 30 m      none      pair RdNBR   mtbs    889     19        0.302          0.790           0.402              0.613      0.572      0.415     0.753             0.342         0.909         0.384         0.110     0.783
+ 90 m      none      pair   RBR   none    889     19        0.301          0.790           0.392              0.621      0.484      0.427     0.713             0.108         0.413         0.349         0.068     0.310
+ 30 m      none    median  dNBR   mtbs    889     19        0.290          0.797           0.395              0.613      0.521      0.446     0.745             0.126         0.542         0.373         0.068     0.463
+ 30 m      none      pair  dNBR   none    889     19        0.289          0.797           0.363              0.593      0.465      0.358     0.699             0.221         0.618         0.336         0.064     0.552
+ 90 m      none      pair RdNBR   mtbs    889     19        0.284          0.800           0.429              0.641      0.539      0.410     0.745             0.266         0.884         0.381         0.159     0.730
+ 90 m      none      pair  dNBR   none    889     19        0.277          0.804           0.326              0.570      0.447      0.351     0.690             0.162         0.618         0.327         0.074     0.542
+ 90 m      none    median  dNBR   mtbs    889     19        0.267          0.809           0.394              0.620      0.494      0.433     0.727             0.137         0.579         0.359         0.083     0.475
+ 30 m      none      pair   RBR   mtbs    889     19        0.264          0.811           0.417              0.636      0.495      0.421     0.728             0.097         0.403         0.371         0.061     0.322
+ 90 m      none      pair   RBR   mtbs    889     19        0.255          0.816           0.387              0.614      0.483      0.388     0.723             0.114         0.401         0.363         0.063     0.310
+ 30 m      none      pair  dNBR   mtbs    889     19        0.234          0.827           0.387              0.611      0.461      0.368     0.707             0.212         0.606         0.343         0.066     0.484
+ 90 m      none      pair  dNBR   mtbs    889     19        0.226          0.831           0.315              0.555      0.449      0.347     0.701             0.155         0.606         0.332         0.057     0.532
+
+Primary variant {'index': 'RdNBR', 'composite': 'median', 'offset': 'mtbs', 'scale': '30 m'}: transfer R2 0.357 vs Part A CV R2 0.414 (rule: at least 0.331) -> TRANSFERS; rank on new plots by transfer R2: 3 of 24
+benchmark: Spearman CBI vs the dataset's analyst dNBR +0.765 (plots 889)
+   ours {'scale': '30 m', 'harmonise': 'none', 'composite': 'median', 'index': 'dNBR', 'offset': 'mtbs'} on the same plots: Spearman +0.745 (plots 889)
+   ours {'scale': '30 m', 'harmonise': 'none', 'composite': 'median', 'index': 'RdNBR', 'offset': 'mtbs'} on the same plots: Spearman +0.784 (plots 889)
+
+[data\processed\fire_r1\r1_validation.txt]
+plots with both summers 4817, fires 167; plots common to all 72 variants 4320
+
+all variants, sorted by cross-validated R2 on the common plots (top 15):
+scale harmonise composite index offset  plots  fires  cv_R2  cv_RMSE  accuracy  kappa  spearman  cv_R2_common  kappa_common  thr_moderate  thr_high
+ 30 m      none    median RdNBR   mtbs   4320    151  0.414    0.574     0.605  0.382     0.650         0.414         0.382         0.166     0.762
+ 30 m       rma    median RdNBR   mtbs   4320    151  0.413    0.574     0.605  0.381     0.650         0.413         0.381         0.155     0.762
+[data\processed\fire_r1\r1_partc.txt]
+Part C: plots with both summers 889, fires 19
+scale harmonise composite index offset  plots  fires  transfer_R2  transfer_RMSE  transfer_kappa  transfer_accuracy  cv_R2_new  kappa_new  spearman  thr_moderate_new  thr_high_new  cv_R2_common  thr_moderate  thr_high
+ 30 m      none    median RdNBR   none    889     19        0.393          0.736           0.440              0.648      0.618      0.437     0.769             0.328         0.883         0.392         0.160     0.767
+ 30 m      none    median   RBR   none    889     19        0.369          0.751           0.465              0.672      0.538      0.446     0.749             0.102         0.384         0.387         0.076     0.332
+ 30 m      none    median RdNBR   mtbs    889     19        0.357          0.758           0.467              0.670      0.642      0.451     0.784             0.322         0.861         0.414         0.166     0.762
+   (skipped: r1_partb.py build)
+-> r1_partb.py check
+            pixels  median_abs_diff  share_within_1  valid_new  valid_old
+count       95.000             95.0            95.0     95.000     95.000
+mean    115210.758              0.0             1.0      0.986      0.986
+std     141062.579              0.0             0.0      0.062      0.062
+min      10974.000              0.0             1.0      0.598      0.598
+25%      33658.000              0.0             1.0      0.999      0.999
+50%      73656.000              0.0             1.0      1.000      1.000
+75%     144776.000              0.0             1.0      1.000      1.000
+max    1119282.000              0.0             1.0      1.000      1.000
+fires where under 95% of pixels agree within 1 RdNBR unit: []
+
+-> r1_partb.py test
+9/0.468 | H3 open +1.29 (+0.77 to +1.81) canopy -0.55 (-0.87 to -0.24) | H2 open +0.36 (+0.09 to +0.58) canopy -0.25 (-0.57 to +0.13)
+dNBR  offset none harm rma  | thr 0.089/0.468 | H3 open +1.29 (+0.77 to +1.81) canopy -0.54 (-0.85 to -0.23) | H2 open +0.36 (+0.09 to +0.58) canopy -0.25 (-0.57 to +0.13)
+dNBR  offset mtbs harm none | thr 0.068/0.463 | H3 open +1.52 (+1.08 to +1.96) canopy -0.71 (-1.01 to -0.41) | H2 open +0.39 (+0.12 to +0.60) canopy -0.21 (-0.53 to +0.15)
+dNBR  offset mtbs harm ols  | thr 0.068/0.463 | H3 open +1.53 (+1.09 to +1.97) canopy -0.72 (-1.03 to -0.42) | H2 open +0.39 (+0.12 to +0.60) canopy -0.21 (-0.53 to +0.15)
+dNBR  offset mtbs harm rma  | thr 0.068/0.463 | H3 open +1.53 (+1.09 to +1.97) canopy -0.72 (-1.02 to -0.43) | H2 open +0.39 (+0.12 to +0.60) canopy -0.21 (-0.53 to +0.15)
+RdNBR offset none harm none | thr 0.160/0.767 | H3 open +1.18 (+0.67 to +1.69) canopy -0.39 (-0.76 to -0.01) | H2 open +0.09 (-0.20 to +0.38) canopy -0.31 (-0.63 to +0.06)
+RdNBR offset none harm ols  | thr 0.160/0.767 | H3 open +1.16 (+0.65 to +1.68) canopy -0.39 (-0.76 to -0.01) | H2 open +0.09 (-0.20 to +0.38) canopy -0.31 (-0.63 to +0.06)
+RdNBR offset none harm rma  | thr 0.160/0.767 | H3 open +1.17 (+0.66 to +1.68) canopy -0.38 (-0.75 to -0.01) | H2 open +0.09 (-0.20 to +0.38) canopy -0.31 (-0.63 to +0.06)
+RdNBR offset mtbs harm none | thr 0.166/0.762 | H3 open +1.28 (+0.79 to +1.78) canopy -0.56 (-0.85 to -0.27) | H2 open +0.11 (-0.21 to +0.40) canopy -0.29 (-0.62 to +0.10)
+RdNBR offset mtbs harm ols  | thr 0.155/0.762 | H3 open +1.27 (+0.76 to +1.77) canopy -0.53 (-0.82 to -0.24) | H2 open +0.11 (-0.21 to +0.40) canopy -0.29 (-0.62 to +0.10)
+RdNBR offset mtbs harm rma  | thr 0.155/0.762 | H3 open +1.27 (+0.77 to +1.78) canopy -0.53 (-0.82 to -0.24) | H2 open +0.11 (-0.21 to +0.40) canopy -0.29 (-0.62 to +0.10)
+RBR   offset none harm none | thr 0.076/0.332 | H3 open +1.24 (+0.76 to +1.71) canopy -0.46 (-0.85 to -0.06) | H2 open +0.29 (+0.01 to +0.54) canopy -0.33 (-0.63 to +0.04)
+RBR   offset none harm ols  | thr 0.076/0.332 | H3 open +1.22 (+0.74 to +1.70) canopy -0.45 (-0.84 to -0.06) | H2 open +0.29 (+0.01 to +0.54) canopy -0.33 (-0.63 to +0.04)
+RBR   offset none harm rma  | thr 0.076/0.332 | H3 open +1.22 (+0.74 to +1.70) canopy -0.46 (-0.85 to -0.07) | H2 open +0.29 (+0.01 to +0.54) canopy -0.33 (-0.63 to +0.04)
+RBR   offset mtbs harm none | thr 0.046/0.342 | H3 open +1.46 (+0.98 to +1.95) canopy -0.49 (-0.83 to -0.15) | H2 open +0.31 (+0.02 to +0.55) canopy -0.26 (-0.57 to +0.12)
+RBR   offset mtbs harm ols  | thr 0.046/0.342 | H3 open +1.48 (+1.00 to +1.95) canopy -0.50 (-0.85 to -0.15) | H2 open +0.31 (+0.02 to +0.55) canopy -0.26 (-0.57 to +0.12)
+RBR   offset mtbs harm rma  | thr 0.046/0.342 | H3 open +1.47 (+1.00 to +1.95) canopy -0.49 (-0.83 to -0.15) | H2 open +0.31 (+0.02 to +0.55) canopy -0.26 (-0.57 to +0.12)
+
+ROBUSTNESS RULE (open estimate keeps its sign, 95% interval excludes 0, every variant): H3 ROBUST; H2 NOT ROBUST
+
+[data\processed\fire_r1\partb_check.txt]
+fires where under 95% of pixels agree within 1 RdNBR unit: []
+-> map_error.py accuracy
+466 to 0.586)
+   UA moderate      0.634 (95% 0.579 to 0.679)
+   UA high          0.684 (95% 0.612 to 0.770)
+   PA low           0.817 (95% 0.749 to 0.877)
+   PA moderate      0.376 (95% 0.305 to 0.441)
+   PA high          0.704 (95% 0.632 to 0.763)
+   quantity dis.    0.174 (95% 0.139 to 0.238)
+   allocation dis.  0.228 (95% 0.181 to 0.254)
+   error matrix P(map | field), columns sum to 1:
+      low        0.817  0.443  0.120
+      moderate   0.151  0.376  0.176
+      high       0.032  0.181  0.704
+
+h3 product on picotte plots: 889 plots, 19 fires
+   confusion matrix (rows map low/moderate/high, columns field low/moderate/high):
+      low          452     84      6
+      moderate      48     91     55
+      high          13     35    105
+   overall          0.729 (95% 0.629 to 0.784)
+   UA low           0.834 (95% 0.722 to 0.888)
+   UA moderate      0.469 (95% 0.404 to 0.531)
+   UA high          0.686 (95% 0.467 to 0.795)
+   PA low           0.881 (95% 0.822 to 0.942)
+   PA moderate      0.433 (95% 0.306 to 0.519)
+   PA high          0.633 (95% 0.452 to 0.745)
+   quantity dis.    0.033 (95% 0.006 to 0.127)
+   allocation dis.  0.238 (95% 0.167 to 0.297)
+   error matrix P(map | field), columns sum to 1:
+      low        0.881  0.400  0.036
+      moderate   0.094  0.433  0.331
+      high       0.025  0.167  0.633
+
+primary product on firesev plots: 4320 plots, 151 fires
+   confusion matrix (rows map low/moderate/high, columns field low/moderate/high):
+      low          664    448     86
+      moderate     511   1304    483
+      high          15    147    662
+   overall          0.609 (95% 0.573 to 0.642)
+   UA low           0.554 (95% 0.484 to 0.628)
+   UA moderate      0.567 (95% 0.514 to 0.617)
+   UA high          0.803 (95% 0.751 to 0.862)
+   PA low           0.558 (95% 0.485 to 0.634)
+   PA moderate      0.687 (95% 0.598 to 0.754)
+   PA high          0.538 (95% 0.468 to 0.600)
+   quantity dis.    0.094 (95% 0.072 to 0.142)
+   allocation dis.  0.297 (95% 0.237 to 0.326)
+   error matrix P(map | field), columns sum to 1:
+      low        0.558  0.236  0.070
+      moderate   0.429  0.687  0.392
+      high       0.013  0.077  0.538
+
+primary product on picotte plots: 889 plots, 19 fires
+   confusion matrix (rows map low/moderate/high, columns field low/moderate/high):
+      low          360     29      3
+      moderate     146    165     92
+      high           7     16     71
+   overall          0.670 (95% 0.624 to 0.698)
+   UA low           0.918 (95% 0.830 to 0.958)
+   UA moderate      0.409 (95% 0.362 to 0.503)
+   UA high          0.755 (95% 0.527 to 0.896)
+   PA low           0.702 (95% 0.649 to 0.770)
+   PA moderate      0.786 (95% 0.652 to 0.870)
+   PA high          0.428 (95% 0.288 to 0.521)
+   quantity dis.    0.217 (95% 0.125 to 0.263)
+   allocation dis.  0.112 (95% 0.063 to 0.221)
+   error matrix P(map | field), columns sum to 1:
+      low        0.702  0.138  0.018
+      moderate   0.285  0.786  0.554
+      high       0.014  0.076  0.428
+
+[data\processed\fire_maperr\accuracy.txt]
+h3 product on firesev plots: 4794 plots, 167 fires
+   overall          0.598 (95% 0.562 to 0.629)
+   UA high          0.684 (95% 0.612 to 0.770)
+   PA high          0.704 (95% 0.632 to 0.763)
+h3 product on picotte plots: 889 plots, 19 fires
+   overall          0.729 (95% 0.629 to 0.784)
+   UA high          0.686 (95% 0.467 to 0.795)
+   PA high          0.633 (95% 0.452 to 0.745)
+primary product on firesev plots: 4320 plots, 151 fires
+   overall          0.609 (95% 0.573 to 0.642)
+   UA high          0.803 (95% 0.751 to 0.862)
+   PA high          0.538 (95% 0.468 to 0.600)
+primary product on picotte plots: 889 plots, 19 fires
+   overall          0.670 (95% 0.624 to 0.698)
+   UA high          0.755 (95% 0.527 to 0.896)
+   PA high          0.428 (95% 0.288 to 0.521)
+-> confirm_test.py 
+fires listed 143; excluded by overlap rules 34; kept 109
+evaluable fires (>= 100 records per cell): 48 of 109 kept fires with counts
+
+H1 open:   +0.342 (95% +0.186 to +0.573), fires 48, clusters 41 -> pass
+H1 canopy: -0.239 (95% -0.518 to -0.092), fires 37, clusters 32 -> pass
+
+V1 placebo open:   -0.074 (95% -0.243 to +0.005), fires 47, clusters 39 -> ok
+V1 placebo canopy: -0.009 (95% -0.122 to +0.183), fires 35, clusters 31 -> ok
+V2 waterbirds:     -0.056 (95% -0.259 to +0.257), fires 33, clusters 29 -> ok
+
+H1 VERDICT: H1 CONFIRMED
+H2 open: Spearman with high-severity share +0.40 (95% +0.13 to +0.62), fires 48 -> supported
+H2 canopy: Spearman with high-severity share -0.10 (95% -0.44 to +0.25), fires 37 -> not supported
+
+H3 canopy, years 3-5 minus years 1-2: +0.134 (95% -0.025 to +0.264), fires 30, clusters 27 -> not supported
+
+reported:
+   pilot-style shares (all records as reference): open +0.325 (95% +0.166 to +0.576), fires 48, clusters 41 | canopy -0.285 (95% -0.523 to -0.121), fires 37, clusters 32
+   woodpeckers: +0.481 (95% +0.233 to +0.650), fires 48, clusters 41
+   attention (inside/ring records, after vs before): +0.020 (95% -0.169 to +0.177), fires 48, clusters 41
+   species: GCKI -0.40  BRCR -0.07  RBNU -0.35  TOWA +0.08  HAFL -0.26  MOBL +0.44  WEBL +0.35  HOWR +0.38  LAZB +0.71  OSFL +0.35  BBWO +0.48  ATTW +0.54  HAWO +0.29
+   evaluable fires by year: {2020: 20, 2021: 19, 2022: 9}
+
+[data\processed\fire_confirm\confirm_test_output.txt]
+fires listed 143; excluded by overlap rules 34; kept 109
+evaluable fires (>= 100 records per cell): 48 of 109 kept fires with counts
+
+H1 open:   +0.342 (95% +0.186 to +0.573), fires 48, clusters 41 -> pass
+H1 canopy: -0.239 (95% -0.518 to -0.092), fires 37, clusters 32 -> pass
+
+V1 placebo open:   -0.074 (95% -0.243 to +0.005), fires 47, clusters 39 -> ok
+V1 placebo canopy: -0.009 (95% -0.122 to +0.183), fires 35, clusters 31 -> ok
+V2 waterbirds:     -0.056 (95% -0.259 to +0.257), fires 33, clusters 29 -> ok
+
+H1 VERDICT: H1 CONFIRMED
+H2 open: Spearman with high-severity share +0.40 (95% +0.13 to +0.62), fires 48 -> supported
+H2 canopy: Spearman with high-severity share -0.10 (95% -0.44 to +0.25), fires 37 -> not supported
+
+H3 canopy, years 3-5 minus years 1-2: +0.134 (95% -0.025 to +0.264), fires 30, clusters 27 -> not supported
+
+reported:
+   pilot-style shares (all records as reference): open +0.325 (95% +0.166 to +0.576), fires 48, clusters 41 | canopy -0.285 (95% -0.523 to -0.121), fires 37, clusters 32
+   woodpeckers: +0.481 (95% +0.233 to +0.650), fires 48, clusters 41
+   attention (inside/ring records, after vs before): +0.020 (95% -0.169 to +0.177), fires 48, clusters 41
+   species: GCKI -0.40  BRCR -0.07  RBNU -0.35  TOWA +0.08  HAFL -0.26  MOBL +0.44  WEBL +0.35  HOWR +0.38  LAZB +0.71  OSFL +0.35  BBWO +0.48  ATTW +0.54  HAWO +0.29
+   evaluable fires by year: {2020: 20, 2021: 19, 2022: 9}
+-> attack3.py 
+B1 smoothing +1: open +0.341 (95% +0.186 to +0.566), fires 48, clusters 41 | canopy -0.237 (95% -0.476 to -0.082), fires 37, clusters 32
+B2 canopy, >= 10 pre records: -0.401 (95% -0.596 to -0.224), fires 29, clusters 26
+B3 leave one state out (10 states, counts {'CA': 18, 'OR': 10, 'NM': 6, 'WA': 5, 'AZ': 3, 'CO': 2, 'ID': 1, 'MT': 1, 'UT': 1, 'WY': 1}):
+   open median from +0.290 to +0.431; canopy median from -0.354 to -0.226
+B4 open dose: raw Spearman +0.40; after removing state medians +0.33 (fires 48)
+   open Δ, low third of high-severity share (<= 0.15): median +0.167, fires 16
+   open Δ, middle of high-severity share (<= 0.29): median +0.342, fires 16
+   open Δ, high third of high-severity share (<= 0.65): median +0.692, fires 16
+B5 selection: median acres evaluable 81860 vs not 20878 | evaluable share by year {2020: 0.53, 2021: 0.42, 2022: 0.35}
+
+   (skipped: r3_spatial.py buf5)
+-> r3_spatial.py t1
+T1 H1 against ring bands (48 confirmation fires; evaluability re-applied per band):
+   near ring 2-5 km open:   +0.396 (95% +0.268 to +0.555), fires 45, clusters 39
+   near ring 2-5 km canopy: -0.423 (95% -0.547 to -0.087), fires 33, clusters 28
+   -> HOLDS
+   far ring 5-10 km open:   +0.391 (95% +0.134 to +0.634), fires 48, clusters 41
+   far ring 5-10 km canopy: -0.248 (95% -0.595 to -0.029), fires 37, clusters 32
+   -> HOLDS
+
+T1 -> far-ring rule HOLDS; canopy near minus far -0.175 (far-ring interval half-width 0.283) -> displacement not indicated
+
+   (skipped: r3_spatial.py balance)
+-> r3_spatial.py t2
+T2 ring minus inside, median [IQR] across fires: forest share -0.242 [-0.327 to -0.136], elevation -103 m [-236 to -2]
+   balanced fires: 11 of 48
+   T2 balanced open:   +0.745 (95% +0.334 to +1.177), fires 11, clusters 9
+   T2 balanced canopy: -0.228 (95% -0.779 to +0.359), fires 9, clusters 7
+   -> INCONCLUSIVE (sample: 11 fires, fewer than 20)
+
+   (skipped: r3_spatial.py facts)
+-> r3_spatial.py t3
+T3 harvested share of the burned area within the after-window (FACTS, National Forest lands only):
+   confirm: fires 48, with any harvest 27, median 0.001, 90th pct 0.022, max 0.186; salvage/sanitation max 0.031; fires at >= 0.05: 1
+   pilot: fires 47, with any harvest 19, median 0.000, 90th pct 0.053, max 0.147; salvage/sanitation max 0.147; fires at >= 0.05: 5
+
+T3a H1 without fires with harvested share >= 0.05:
+   T3a open:   +0.342 (95% +0.186 to +0.619), fires 47, clusters 41
+   T3a canopy: -0.234 (95% -0.487 to -0.088), fires 36, clusters 32
+   -> HOLDS
+   exploratory: Spearman open response vs harvested share +0.10 (fires 48)
+   exploratory: Spearman canopy response vs harvested share -0.19 (fires 37)
+
+T3b H3 without checklists in harvest units logged before the checklist year: dropped 506 of 33725 (506 after-fire)
+   T3b open  : high x after +1.041 (95% +0.616 to +1.467), odds x2.83; checklists 32862, fires 95
+   T3b canopy: high x after -0.364 (95% -0.611 to -0.117), odds x0.70; checklists 32599, fires 94
+   -> HOLDS
+
+   (skipped: confirm.py birds)
+-> confirm_test.py 
+fires listed 143; excluded by overlap rules 34; kept 109
+evaluable fires (>= 100 records per cell): 44 of 48 kept fires with counts
+
+H1 open:   +0.444 (95% +0.269 to +0.595), fires 44, clusters 38 -> pass
+H1 canopy: -0.456 (95% -0.564 to -0.073), fires 31, clusters 29 -> pass
+
+V1 placebo open:   +0.051 (95% -0.097 to +0.216), fires 38, clusters 35 -> ok
+V1 placebo canopy: +0.150 (95% -0.180 to +0.349), fires 29, clusters 28 -> ok
+V2 waterbirds:     -0.057 (95% -0.301 to +0.131), fires 27, clusters 23 -> ok
+
+H1 VERDICT: H1 CONFIRMED
+H2 open: Spearman with high-severity share +0.21 (95% -0.09 to +0.48), fires 44 -> not supported
+H2 canopy: Spearman with high-severity share -0.02 (95% -0.41 to +0.38), fires 31 -> not supported
+
+H3 canopy, years 3-5 minus years 1-2: +0.297 (95% +0.073 to +0.669), fires 25, clusters 23 -> not supported
+
+reported:
+   pilot-style shares (all records as reference): open +0.435 (95% +0.271 to +0.572), fires 44, clusters 38 | canopy -0.467 (95% -0.582 to -0.069), fires 31, clusters 29
+   woodpeckers: +0.540 (95% +0.217 to +0.680), fires 44, clusters 38
+   attention (inside/ring records, after vs before): -0.059 (95% -0.370 to +0.193), fires 44, clusters 38
+   species: GCKI -0.50  BRCR -0.09  RBNU -0.40  TOWA +0.18  HAFL -0.24  MOBL +0.82  WEBL +0.41  HOWR +0.35  LAZB +0.80  OSFL +0.43  BBWO +0.79  ATTW +0.50  HAWO +0.32
+   evaluable fires by year: {2020: 18, 2021: 18, 2022: 8}
+
+[data\processed\fire_r3\t1.txt]
+T1 H1 against ring bands (48 confirmation fires; evaluability re-applied per band):
+   near ring 2-5 km open:   +0.396 (95% +0.268 to +0.555), fires 45, clusters 39
+   near ring 2-5 km canopy: -0.423 (95% -0.547 to -0.087), fires 33, clusters 28
+   far ring 5-10 km open:   +0.391 (95% +0.134 to +0.634), fires 48, clusters 41
+   far ring 5-10 km canopy: -0.248 (95% -0.595 to -0.029), fires 37, clusters 32
+T1 -> far-ring rule HOLDS; canopy near minus far -0.175 (far-ring interval half-width 0.283) -> displacement not indicated
+[data\processed\fire_s5\s5_output.txt]
+H1 open:   +0.444 (95% +0.269 to +0.595), fires 44, clusters 38 -> pass
+H1 canopy: -0.456 (95% -0.564 to -0.073), fires 31, clusters 29 -> pass
+H2 open: Spearman with high-severity share +0.21 (95% -0.09 to +0.48), fires 44 -> not supported
+-> h3h4.py selftest
+H3 self-test: planted high_after +1.0 -> estimated +0.89 (95% +0.76 to +1.01); moderate_after (planted 0) -0.06; checklists 18000, fires 60
+H4 self-test: planted positive -> Spearman +0.93 over 120 species
+
+-> h3h4.py test3
+H3 sample: fires with checklists in both periods 95; after-fire checklists in high-severity pixels 3000
+   checklists by period and class: {('after', 'high'): 3000, ('after', 'low'): 13860, ('after', 'moderate'): 5244, ('before', 'high'): 1918, ('before', 'low'): 6511, ('before', 'moderate'): 2847}
+
+H3 open: checklists 33368, fires 95
+   high_after      +1.032 (95% +0.616 to +1.448)
+   moderate_after  +0.331 (95% +0.052 to +0.611)
+   high            +0.079 (95% -0.231 to +0.389)
+   moderate        -0.012 (95% -0.273 to +0.250)
+   log_rich        +1.723 (95% +1.611 to +1.835)
+   V3 placebo high_after +0.005 (95% -0.306 to +0.315), checklists 11228 -> ok
+   -> supported
+
+H3 canopy: checklists 33105, fires 94
+   high_after      -0.459 (95% -0.676 to -0.243)
+   moderate_after  +0.176 (95% -0.192 to +0.544)
+   high            +0.198 (95% -0.413 to +0.809)
+   moderate        -0.230 (95% -0.519 to +0.059)
+   log_rich        +1.515 (95% +1.285 to +1.745)
+   V3 placebo high_after +0.498 (95% +0.203 to +0.793), checklists 11164 -> ok
+   -> supported
+
+[data\processed\fire_h3h4\test3_output.txt]
+H3 open: checklists 33368, fires 95
+   high_after      +1.032 (95% +0.616 to +1.448)
+   V3 placebo high_after +0.005 (95% -0.306 to +0.315), checklists 11228 -> ok
+   -> supported
+H3 canopy: checklists 33105, fires 94
+   high_after      -0.459 (95% -0.676 to -0.243)
+   V3 placebo high_after +0.498 (95% +0.203 to +0.793), checklists 11164 -> ok
+   -> supported
+-> r2_stats.py s1
+clogit self-test, ours vs statsmodels: [ 0.6673 -0.417  -0.0482] [ 0.6673 -0.417  -0.0482] max diff 2.4426395173693383e-05
+clogit large-group test, ours vs fixed-effects logit: [1.069 1.528] [1.07  1.529]
+open: point fit 37.5 s
+
+S1 open: checklists 33368, fire-periods 188, cells 65, draws 500 (failed 0)
+   moderate        -0.012 (95% -0.277 to +0.255)
+   high            +0.078 (95% -0.270 to +0.331)
+   moderate_after  +0.330 (95% +0.089 to +0.608)
+   high_after      +1.027 (95% +0.612 to +1.437)
+   log_rich        +1.712 (95% +1.620 to +1.833)
+   -> high x after HOLDS (odds x2.79, 95% x1.84 to x4.21)
+canopy: point fit 47.1 s
+
+S1 canopy: checklists 33105, fire-periods 180, cells 64, draws 500 (failed 0)
+   moderate        -0.229 (95% -0.514 to +0.050)
+   high            +0.195 (95% -0.358 to +0.724)
+   moderate_after  +0.176 (95% -0.162 to +0.504)
+   high_after      -0.455 (95% -0.697 to -0.266)
+   log_rich        +1.505 (95% +1.318 to +1.740)
+   -> high x after HOLDS (odds x0.63, 95% x0.50 to x0.77)
+
+-> r2_stats.py s4
+S4 odds ratios (exp of log-odds effects):
+   H1 open-country share, inside vs ring, after vs before: x1.41 (95% x1.20 to x1.77), +41% odds
+   H1 canopy share: x0.79 (95% x0.60 to x0.91), -21% odds
+   H3 open-country at high severity after fire: x2.81 (95% x1.85 to x4.25), +181% odds
+   H3 canopy at high severity after fire: x0.63 (95% x0.51 to x0.78), -37% odds
+   H3 open: after the fire, at median richness (11 species), a checklist holds at least one open species with probability 0.71 at high-severity and 0.49 at low-severity locations (mean over 94 fire-periods)
+   H3 canopy: after the fire, at median richness (11 species), a checklist holds at least one canopy species with probability 0.27 at high-severity and 0.31 at low-severity locations (mean over 88 fire-periods)
+
+-> r3_spatial.py t4
+
+T4 270 m: checklists with severity 33411; reclassified vs 90 m: 23.2%
+   270 m open  : high x after +1.422 (95% +0.987 to +1.856), odds x4.14; checklists 33399, fires 95
+   270 m canopy: high x after -0.571 (95% -0.974 to -0.169), odds x0.56; checklists 33136, fires 94
+
+T4 450 m: checklists with severity 33411; reclassified vs 90 m: 31.4%
+   450 m open  : high x after +1.553 (95% +1.305 to +1.801), odds x4.73; checklists 33399, fires 95
+   450 m canopy: high x after -0.673 (95% -1.186 to -0.161), odds x0.51; checklists 33136, fires 94
+
+T4 -> HOLDS (open-country high x after above 0 at 270 m and 450 m)
+
+-> r5_checks.py c1
+dNBR  offset none | cutoffs old (np.float64(0.089), np.float64(0.468)) new (np.float64(0.126), np.float64(0.566)) | after-fire high checklists 1504 | H3 open +1.50 (+1.05 to +1.94) canopy -0.57 (-0.95 to -0.18) | H2 open +0.38 (+0.11 to +0.60)
+dNBR  offset mtbs | cutoffs old (np.float64(0.068), np.float64(0.463)) new (np.float64(0.126), np.float64(0.542)) | after-fire high checklists 1595 | H3 open +1.46 (+1.03 to +1.89) canopy -0.64 (-1.03 to -0.24) | H2 open +0.40 (+0.13 to +0.61)
+RdNBR offset none | cutoffs old (np.float64(0.16), np.float64(0.767)) new (np.float64(0.328), np.float64(0.883)) | after-fire high checklists 1141 | H3 open +1.50 (+0.94 to +2.07) canopy -0.76 (-1.09 to -0.44) | H2 open +0.13 (-0.17 to +0.42)
+RdNBR offset mtbs | cutoffs old (np.float64(0.166), np.float64(0.762)) new (np.float64(0.322), np.float64(0.861)) | after-fire high checklists 1140 | H3 open +1.47 (+0.91 to +2.03) canopy -0.79 (-1.14 to -0.45) | H2 open +0.16 (-0.16 to +0.45)
+RBR   offset none | cutoffs old (np.float64(0.076), np.float64(0.332)) new (np.float64(0.102), np.float64(0.384)) | after-fire high checklists 1354 | H3 open +1.53 (+1.01 to +2.05) canopy -0.72 (-1.08 to -0.35) | H2 open +0.30 (+0.01 to +0.54)
+RBR   offset mtbs | cutoffs old (np.float64(0.046), np.float64(0.342)) new (np.float64(0.101), np.float64(0.375)) | after-fire high checklists 1353 | H3 open +1.57 (+0.98 to +2.17) canopy -0.64 (-1.01 to -0.27) | H2 open +0.32 (+0.03 to +0.56)
+
+C1 -> H3 HOLDS in all six variants; H2 NOT ROBUST
+
+   (skipped: r5_checks.py roads)
+-> r5_checks.py c2
+C2: high-severity share, median across fires: burned area 0.25; after-fire checklists 0.04; before-fire checklists 0.03
+   ratio after-fire checklists / area: median 0.18 (95% 0.09 to 0.32), fires 83 -> UNDER-SAMPLED (< 0.5): say so in the report
+   after minus before: median +0.000 (95% +0.000 to +0.003), fires 85 -> no shift detected
+
+   roads (reported only; National Forest System roads; fires with roads 86): median distance to the nearest road, median across fires: before-fire checklists 281 m, after-fire 226 m, random points in the burn 1081 m
+
+-> r5_checks.py c3
+C3: checklists in 270 m blocks birded before and after: 21592 of 33725; blocks 1379; fires 88; after-fire checklists at high severity 1194
+   open  : high x after +0.558 (95% -0.044 to +1.160), odds x1.75; checklists 21297, fires 86
+   canopy: high x after -0.282 (95% -0.622 to +0.058), odds x0.75; checklists 21159, fires 82
+C3 -> DOES NOT HOLD
+
+[data\processed\fire_h3h4\r2_s4.txt]
+S4 odds ratios (exp of log-odds effects):
+   H1 open-country share, inside vs ring, after vs before: x1.41 (95% x1.20 to x1.77), +41% odds
+   H1 canopy share: x0.79 (95% x0.60 to x0.91), -21% odds
+   H3 open-country at high severity after fire: x2.81 (95% x1.85 to x4.25), +181% odds
+   H3 canopy at high severity after fire: x0.63 (95% x0.51 to x0.78), -37% odds
+   H3 open: after the fire, at median richness (11 species), a checklist holds at least one open species with probability 0.71 at high-severity and 0.49 at low-severity locations (mean over 94 fire-periods)
+   H3 canopy: after the fire, at median richness (11 species), a checklist holds at least one canopy species with probability 0.27 at high-severity and 0.31 at low-severity locations (mean over 88 fire-periods)
+[data\processed\fire_r5\c2.txt]
+   ratio after-fire checklists / area: median 0.18 (95% 0.09 to 0.32), fires 83 -> UNDER-SAMPLED (< 0.5): say so in the report
+   roads (reported only; National Forest System roads; fires with roads 86): median distance to the nearest road, median across fires: before-fire checklists 281 m, after-fire 226 m, random points in the burn 1081 m
+[data\processed\fire_r5\c3.txt]
+C3: checklists in 270 m blocks birded before and after: 21592 of 33725; blocks 1379; fires 88; after-fire checklists at high severity 1194
+   open  : high x after +0.558 (95% -0.044 to +1.160), odds x1.75; checklists 21297, fires 86
+   canopy: high x after -0.282 (95% -0.622 to +0.058), odds x0.75; checklists 21159, fires 82
+C3 -> DOES NOT HOLD
+-> map_error.py selftest
+Picotte error matrix P(map | field):
+ [[0.881 0.4   0.036]
+ [0.094 0.433 0.331]
+ [0.025 0.167 0.633]] 
+lambda grid: [1.0, 2.0, 3.0]
+   data set 1: planted +1.000, uncorrected +0.492, SIMEX +0.635
+   data set 2: planted +1.000, uncorrected +0.603, SIMEX +0.907
+   data set 3: planted +1.000, uncorrected +0.602, SIMEX +0.849
+self-test: mean uncorrected +0.566, mean SIMEX +0.797; bias -0.434 -> -0.203 -> PASS
+
+-> map_error.py simex primary
+primary open: uncorrected high x after +1.086; SIMEX quadratic +1.547, linear +1.288, log-linear +1.715
+primary canopy: uncorrected high x after -0.480; SIMEX quadratic -0.729, linear -0.564, log-linear -0.739
+
+-> map_error.py simex firesev
+firesev open: uncorrected high x after +1.086; SIMEX quadratic +1.794, linear +1.361, log-linear +1.739
+firesev canopy: uncorrected high x after -0.480; SIMEX quadratic -0.813, linear -0.566, log-linear -0.648
+
+-> map_error.py simex unmasked
+unmasked open: uncorrected high x after +1.032; SIMEX quadratic +1.558, linear +1.185, log-linear +1.455
+unmasked canopy: uncorrected high x after -0.459; SIMEX quadratic -0.807, linear -0.504, log-linear -0.584
+
+-> map_error.py boot 10
+bootstrap draws done 0, to do 100
+draw 0 done
+draw 1 done
+draw 2 done
+draw 3 done
+draw 4 done
+draw 5 done
+draw 6 done
+draw 7 done
+draw 8 done
+draw 9 done
+draw 10 done
+draw 11 done
+draw 12 done
+draw 13 done
+draw 14 done
+draw 15 done
+draw 16 done
+draw 17 done
+draw 18 done
+draw 19 done
+draw 20 done
+draw 21 done
+draw 22 done
+draw 23 done
+draw 24 done
+draw 25 done
+draw 26 done
+draw 27 done
+draw 28 done
+draw 29 done
+draw 30 done
+draw 31 done
+draw 32 done
+draw 33 done
+draw 34 done
+draw 35 done
+draw 36 done
+draw 37 done
+draw 38 done
+draw 39 done
+draw 40 done
+draw 41 done
+draw 42 done
+draw 43 done
+draw 44 done
+draw 45 done
+draw 46 done
+draw 47 done
+draw 48 done
+draw 49 done
+draw 50 done
+draw 51 done
+draw 52 done
+draw 53 done
+draw 54 done
+draw 55 done
+draw 56 done
+draw 57 done
+draw 58 done
+draw 59 done
+draw 60 done
+draw 61 done
+draw 62 done
+draw 63 done
+draw 64 done
+draw 65 done
+draw 66 done
+draw 67 done
+draw 68 done
+draw 69 done
+draw 70 done
+draw 71 done
+draw 72 done
+draw 73 done
+draw 74 done
+draw 75 done
+draw 76 done
+draw 77 done
+draw 78 done
+draw 79 done
+draw 80 done
+draw 81 done
+draw 82 done
+draw 83 done
+draw 84 done
+draw 85 done
+draw 86 done
+draw 87 done
+draw 88 done
+draw 89 done
+draw 90 done
+draw 91 done
+draw 92 done
+draw 93 done
+draw 94 done
+draw 95 done
+draw 96 done
+draw 97 done
+draw 98 done
+draw 99 done
+
+-> map_error.py area
+fires 95 (skipped, grids differ: 0); clipped at 0: 47
+   area-weighted low share: map 0.363, adjusted 0.313
+   area-weighted moderate share: map 0.257, adjusted 0.193
+   area-weighted high share: map 0.379, adjusted 0.494
+   confirm fires (48): median high share, map 0.410, adjusted 0.595
+   pilot fires (47): median high share, map 0.305, adjusted 0.317
+   map_high: Mann-Whitney exploration vs confirmation p = 0.0091
+   adj_high: Mann-Whitney exploration vs confirmation p = 0.0066
+
+-> map_error.py report
+bootstrap draws: 100; lambda grids used: {'[1.0, 2.0, 3.0]': 94, '[0.5, 1.0, 1.5, 2.0]': 6}
+open: high x after uncorrected +1.086 (bootstrap 95% +0.751 to +1.413); corrected +1.547 (95% +1.094 to +2.187), odds x4.70; attenuation factor 0.70 -> H3 holds after correction
+   moderate x after: uncorrected +0.330, corrected +0.377
+canopy: high x after uncorrected -0.480 (bootstrap 95% -0.816 to -0.287); corrected -0.729 (95% -1.498 to -0.232), odds x0.48; attenuation factor 0.66 -> H3 holds after correction
+   moderate x after: uncorrected +0.184, corrected +0.506
+
+[data\processed\fire_maperr\report.txt]
+bootstrap draws: 100; lambda grids used: {'[1.0, 2.0, 3.0]': 94, '[0.5, 1.0, 1.5, 2.0]': 6}
+open: high x after uncorrected +1.086 (bootstrap 95% +0.751 to +1.413); corrected +1.547 (95% +1.094 to +2.187), odds x4.70; attenuation factor 0.70 -> H3 holds after correction
+   moderate x after: uncorrected +0.330, corrected +0.377
+canopy: high x after uncorrected -0.480 (bootstrap 95% -0.816 to -0.287); corrected -0.729 (95% -1.498 to -0.232), odds x0.48; attenuation factor 0.66 -> H3 holds after correction
+   moderate x after: uncorrected +0.184, corrected +0.506
+-> audit.py event
+POST HOC audit. Model as h3h4.fit3, but fire-by-year effects and severity x year terms for every year;
+each value is the high-minus-low log-odds difference in that year (log richness included; 95% CI clustered
+by 1° cell). Products: H3 map (316/640, 90 m) and the registered E2 product (ebd.add_severity).
+
+H3 map, open: high minus low by year relative to the fire, checklists 33001
+   -4: -0.021 (-0.630 to +0.587)
+   -3: +0.104 (-0.301 to +0.508)
+   -2: +0.093 (-0.286 to +0.471)
+   -1: +0.060 (-0.272 to +0.393)
+   +1: +0.988 (+0.176 to +1.800)
+   +2: +1.141 (+0.598 to +1.684)
+   +3: +0.981 (+0.666 to +1.297)
+   +4: +1.347 (+0.950 to +1.745)
+   +5: +1.063 (+0.785 to +1.342)
+   H3 model with before = y-4..y-3: high x after +1.039 (+0.521 to +1.558)
+   H3 model with before = y-2..y-1: high x after +1.038 (+0.651 to +1.426)
+
+H3 map, canopy: high minus low by year relative to the fire, checklists 32322
+   -4: +0.320 (-0.272 to +0.912)
+   -3: -0.421 (-1.134 to +0.292)
+   -2: +0.524 (-0.027 to +1.076)
+   -1: +0.273 (-0.584 to +1.131)
+   +1: +0.134 (-0.560 to +0.828)
+   +2: -0.219 (-1.006 to +0.568)
+   +3: +0.088 (-0.506 to +0.682)
+   +4: -0.740 (-1.295 to -0.184)
+   +5: -0.369 (-1.102 to +0.365)
+   H3 model with before = y-4..y-3: high x after -0.148 (-0.440 to +0.144)
+   H3 model with before = y-2..y-1: high x after -0.652 (-0.907 to -0.397)
+
+E2 product, open: high minus low by year relative to the fire, checklists 32665
+   -4: -0.552 (-1.278 to +0.174)
+   -3: -0.500 (-1.317 to +0.317)
+   -2: -0.030 (-0.482 to +0.422)
+   -1: -0.462 (-0.930 to +0.006)
+   +1: +1.477 (+0.492 to +2.462)
+   +2: +1.842 (+1.247 to +2.437)
+   +3: +1.877 (+1.386 to +2.369)
+   +4: +2.058 (+1.581 to +2.536)
+   +5: +1.659 (+1.221 to +2.096)
+   H3 model with before = y-4..y-3: high x after +2.255 (+1.598 to +2.911)
+   H3 model with before = y-2..y-1: high x after +2.008 (+1.496 to +2.521)
+
+E2 product, canopy: high minus low by year relative to the fire, checklists 32013
+   -4: +0.724 (-0.042 to +1.490)
+   -3: +0.379 (-0.552 to +1.311)
+   -2: +0.940 (+0.494 to +1.387)
+   -1: +0.791 (+0.017 to +1.566)
+   +1: +0.179 (-0.580 to +0.937)
+   +2: -0.115 (-0.997 to +0.767)
+   +3: +0.039 (-0.825 to +0.903)
+   +4: -0.564 (-1.293 to +0.164)
+   +5: -0.845 (-1.456 to -0.234)
+   H3 model with before = y-4..y-3: high x after -0.798 (-1.410 to -0.186)
+   H3 model with before = y-2..y-1: high x after -1.131 (-1.653 to -0.608)
+
+-> audit.py bridge
+POST HOC bridge for E2 (AUDIT_FIXES_PLAN.md step 1). GBIF checklists of H3; severity from the registered E2
+product (osf/ebd.py add_severity: RdNBR with MTBS offset, 3 x 3 mean, water masked, 166/762); model h3h4.fit3.
+checklists 33725; with an E2 class 33047; with both classes 33015
+   class agreement, rows H3 map, columns E2 product (checklists):
+   sev         low  moderate  high
+   sev_h3                         
+   low       11152      8983    43
+   moderate    626      7150   168
+   high         16      2745  2132
+   same class 0.62; after-fire checklists at high: H3 map 3000, E2 product 1491
+
+open: checklists 33035, fires 95
+   high_after      +2.118 (95% +1.609 to +2.627)
+   moderate_after  +0.491 (95% +0.260 to +0.721)
+   high            -0.349 (95% -0.785 to +0.087)
+   moderate        -0.029 (95% -0.242 to +0.184)
+   log_rich        +1.740 (95% +1.626 to +1.853)
+   placebo high x pseudo-after (y-2..y-1 vs y-4..y-3): +0.261 (-0.270 to +0.792)
+
+canopy: checklists 32766, fires 94
+   high_after      -0.989 (95% -1.480 to -0.498)
+   moderate_after  -0.012 (95% -0.237 to +0.213)
+   high            +0.715 (95% +0.121 to +1.310)
+   moderate        -0.003 (95% -0.457 to +0.451)
+   log_rich        +1.514 (95% +1.288 to +1.739)
+   placebo high x pseudo-after (y-2..y-1 vs y-4..y-3): +0.328 (-0.213 to +0.868)
+
+-> audit.py simex 10
+POST HOC extended SIMEX self-test (AUDIT_FIXES_PLAN.md step 2): to do [7101, 7102, 7103, 7104, 7105, 7106, 7107, 7108, 7109, 7110]
+   seed 7101: uncorrected +0.692, SIMEX +0.924
+   seed 7102: uncorrected +0.680, SIMEX +0.929
+   seed 7103: uncorrected +0.576, SIMEX +0.847
+   seed 7104: uncorrected +0.556, SIMEX +0.757
+   seed 7105: uncorrected +0.620, SIMEX +0.905
+   seed 7106: uncorrected +0.607, SIMEX +0.839
+   seed 7107: uncorrected +0.641, SIMEX +0.819
+   seed 7108: uncorrected +0.812, SIMEX +1.152
+   seed 7109: uncorrected +0.667, SIMEX +0.975
+   seed 7110: uncorrected +0.553, SIMEX +0.770
+all 13 data sets (3 original + 10 new): mean uncorrected +0.623, mean SIMEX +0.870 (SE 0.034); bias -0.377 -> -0.130; criterion |bias| < 0.188 -> MET: original pass confirmed
+   SIMEX below +1.0 in 12 of 13 data sets -> floor sentence removed
+   new data sets only: mean uncorrected +0.640, mean SIMEX +0.892
+
+[data\processed\fire_audit\bridge.txt]
+   high_after      +2.118 (95% +1.609 to +2.627)
+   placebo high x pseudo-after (y-2..y-1 vs y-4..y-3): +0.261 (-0.270 to +0.792)
+   high_after      -0.989 (95% -1.480 to -0.498)
+   placebo high x pseudo-after (y-2..y-1 vs y-4..y-3): +0.328 (-0.213 to +0.868)
+-> h3h4.py test4
+H4: species 114 (of 358 candidates; at least 8 fires each), fires 95
+   Spearman species response vs Habitat.Density +0.398 (95% +0.122 to +0.466) -> PASS
+   median response by Habitat.Density: {1: -0.208, 2: -0.049, 3: 0.022} | species per class {1: 37, 2: 53, 3: 24}
+   Trophic.Niche: Kruskal-Wallis p = 0.140; medians {'Granivore': 0.016, 'Invertivore': -0.119, 'Nectarivore': -0.011, 'Omnivore': -0.049}
+   Primary.Lifestyle: Kruskal-Wallis p = 0.039; medians {'Aerial': -0.007, 'Generalist': -0.056, 'Insessorial': -0.15, 'Terrestrial': -0.014}
+   Migration: Kruskal-Wallis p = 0.919; medians {1.0: -0.054, 2.0: -0.066, 3.0: -0.085}
+   without wetland and marine species (107): Spearman +0.461
+   strongest declines: 2487783 -1.13; 2494324 -0.91; 9533566 -0.75; 2493558 -0.64; 2482436 -0.62; 5228824 -0.61; 6092644 -0.60; 9630752 -0.58
+   strongest increases: 5231643 +0.85; 5231132 +0.47; 9606873 +0.31; 5231647 +0.30; 2495347 +0.24; 2480529 +0.15; 2497035 +0.14; 9685907 +0.13
+
+-> phylo.py selftest
+self-test: planted slope +0.20 with strong phylogenetic noise -> lambda 1.00, slope +0.189 +- 0.024
+
+   (skipped: phylo.py tree)
+-> phylo.py test
+species in tree 112 of 114 (98%); families 33, orders 10
+
+PGLS (Pagel's lambda): lambda 0.09; slope per density class +0.148 (95% +0.081 to +0.215), p 0.0000 -> SURVIVES phylogenetic control
+Brownian (lambda = 1): slope +0.157 (95% +0.086 to +0.229)
+no phylogeny (lambda = 0, ordinary least squares): slope +0.137 (95% +0.070 to +0.204)
+phylogenetic signal of the response alone: lambda 0.00
+within-family slope (family fixed effects; 20 families, 99 species): +0.204 (95% +0.108 to +0.301)
+species per density class in the tree: {1: 36, 2: 52, 3: 24}
+
+-> r2_stats.py s2
+S2: species 114, fires 95; between-species tau^2 0.0180
+   weighted slope of species response on Habitat.Density (1 dense - 3 open): +0.119 (95% +0.071 to +0.165)
+   Spearman of random-effects means vs density +0.377 (H4 used medians: +0.398)
+   species means by density class: {1.0: -0.191, 2.0: -0.03, 3.0: 0.005}
+   -> HOLDS
+
+-> audit.py h4
+POST HOC H4 interval (AUDIT_FIXES_PLAN.md step 3).
+Spearman +0.398; percentile interval +0.122 to +0.466 -> acceptance check against test4 (+0.122 to +0.466): PASS
+   bootstrap distribution: median +0.318, mean +0.312 (estimate +0.398); share of draws below the estimate 0.84
+   basic (pivotal) interval +0.330 to +0.675
+
+[data\processed\fire_h3h4\test4_output.txt]
+   Spearman species response vs Habitat.Density +0.398 (95% +0.122 to +0.466) -> PASS
+   median response by Habitat.Density: {1: -0.208, 2: -0.049, 3: 0.022} | species per class {1: 37, 2: 53, 3: 24}
+   without wetland and marine species (107): Spearman +0.461
+[data\processed\fire_h3h4\phylo_output.txt]
+PGLS (Pagel's lambda): lambda 0.09; slope per density class +0.148 (95% +0.081 to +0.215), p 0.0000 -> SURVIVES phylogenetic control
+within-family slope (family fixed effects; 20 families, 99 species): +0.204 (95% +0.108 to +0.301)
+-> lit_compare.py selftest
+self-test: interval above 0 in 92% of runs with rho 0.5 (expect most), 2.0% with rho 0 (expect about 2.5%)
+Wilson 15/20: 0.75 (0.531 to 0.888); reference 0.531 to 0.888
+
+-> lit_compare.py crosswalk
+ | Carduelis tristis -> Spinus tristis (EXACT, SYNONYM) ours=True
+  Cassin's Finch | Carpodacus cassinii -> Haemorhous cassinii (EXACT, SYNONYM) ours=True
+  Evening Grosbeak | Coccothraustes vespertinus -> Hesperiphona vespertina (EXACT, SYNONYM) ours=True
+  Orange-crowned Warbler | Vermivora celata -> Leiothlypis celata (EXACT, SYNONYM) ours=True
+  Virginia's Warbler | Vermivora virginiae -> Leiothlypis virginiae (EXACT, SYNONYM) ours=True
+  Northern Parula | Parula americana -> Setophaga americana (EXACT, SYNONYM) ours=True
+  Yellow-rumped Warbler | Dendroica coronata -> Setophaga coronata (EXACT, SYNONYM) ours=True
+  Townsend's Warbler | Dendroica townsendi -> Setophaga townsendi (EXACT, SYNONYM) ours=True
+  Yellow-throated Warbler | Dendroica dominica -> Setophaga dominica (EXACT, SYNONYM) ours=False
+  Grace's Warbler | Dendroica graciae -> Setophaga graciae (EXACT, SYNONYM) ours=True
+  Prairie Warbler | Dendroica discolor -> Setophaga discolor (EXACT, SYNONYM) ours=False
+  Pine Warbler | Dendroica pinus -> Setophaga pinus (EXACT, SYNONYM) ours=False
+  Palm Warbler | Dendroica palmarum -> Setophaga palmarum (EXACT, SYNONYM) ours=False
+  Ovenbird | Seiurus aurocapillus -> Seiurus aurocapilla (FUZZY, ACCEPTED) ours=True
+  Kentucky Warbler | Oporornis formosus -> Geothlypis formosa (EXACT, SYNONYM) ours=False
+  MacGillivray's Warbler | Oporornis tolmiei -> Geothlypis tolmiei (EXACT, SYNONYM) ours=True
+  Common Yellowthroat | nan -> nan (nan, nan) ours=False
+  Hooded Warbler | Wilsonia citrina -> Setophaga citrina (EXACT, SYNONYM) ours=True
+  Bachman's Sparrow | Aimophila aestivalis -> Peucaea aestivalis (EXACT, SYNONYM) ours=False
+
+meta-analysis birds not among our species:
+  Northern Bobwhite (Colinus virginianus); Ruby-throated Hummingbird (Archilochus colubris); Red-headed Woodpecker (Melanerpes erythrocephalus); Red-bellied Woodpecker (Melanerpes carolinus); Yellow-bellied Sapsucker (Sphyrapicus varius); Red-cockaded Woodpecker (Picoides borealis); Eastern Phoebe (Sayornis phoebe); Eastern Wood-pewee (Contopus virens); Acadian Flycatcher (Empidonax virescens); Cordilleran Flycatcher (Empidonax occidentalis); Great Crested Flycatcher (Myiarchus crinitus); White-eyed Vireo (Vireo griseus); Blue-headed Vireo (Vireo solitarius); Carolina Chickadee (Poecile carolinensis); Tufted Titmouse (Baeolophus bicolor); Carolina Wren (Thryothorus ludovicianus); Winter Wren (Troglodytes troglodytes); Brown-headed Nuthatch (Sitta pusilla); Eastern Bluebird (Sialia sialis); Wood Thrush (Hylocichla mustelina); Yellow-throated Warbler (Dendroica dominica); Prairie Warbler (Dendroica discolor); Pine Warbler (Dendroica pinus); Palm Warbler (Dendroica palmarum); Black-and-white Warbler (Mniotilta varia); Worm-eating Warbler (Helmitheros vermivorum); Kentucky Warbler (Oporornis formosus); Common Yellowthroat (nan); Field Sparrow (Spizella pusilla); Bachman's Sparrow (Aimophila aestivalis); Eastern Towhee (Pipilo erythrophthalmus); Scarlet Tanager (Piranga olivacea)
+
+-> lit_compare.py extract
+cells read: 218 ({'lowmod': 107, 'high': 59, 'thin': 33, 'thin_burn': 19}); species 117
+reading check (amended, see plan): bird rows with other than 5 cells 0; bold with a bound printed as 0.00 4; not bold in the source although the interval excludes 0 6; unexplained 0
+rows with one of our species: 166 (sensitivity mapping 168)
+
+-> lit_compare.py responses
+perimeter responses: 125 species (114 non-focal); acceptance check against h4_species.csv: identical
+severity responses: 35 species with at least 8 fires; fires contributing 28
+
+-> lit_compare.py test
+Control (direction): median of open-country minus canopy focal species
+   meta-analysis high severity: open +0.75 (5 species), canopy -0.37 (5)
+   ours, perimeter: open +0.149 (5), canopy -0.405 (5)
+   -> PASS
+
+C1 perimeter response vs high-severity effect (non-focal): species 45; Spearman +0.477 (95% +0.231 to +0.674) -> PASS
+C2 severity response vs high-severity effect (non-focal): species 22; Spearman +0.724 (95% +0.495 to +0.856) -> PASS
+S1 sign agreement where the meta-analysis interval excludes 0: 16/21 = 0.76 (95% 0.55 to 0.89) -> PASS
+
+Without a rule:
+   low/moderate-severity effect vs perimeter response (non-focal): species 51; Spearman +0.266 (95% -0.015 to +0.527) -> no rule
+   C1 with focal species: species 56; Spearman +0.612 (95% +0.420 to +0.746) -> no rule
+   C2 with focal species: species 29; Spearman +0.775 (95% +0.596 to +0.868) -> no rule
+   C1, effects from at least 3 studies: species 31; Spearman +0.551 (95% +0.221 to +0.802) -> no rule
+   C1, Winter Wren as Pacific Wren: species 46; Spearman +0.486 (95% +0.230 to +0.672) -> no rule
+   C2 vs meta-analysis high minus low/moderate: species 21; Spearman +0.152 (95% -0.248 to +0.511) -> no rule
+
+-> lit_compare.py posthoc
+Same 22 species: C1 Spearman +0.773, C2 +0.724; C2 minus C1 -0.050 (95% -0.262 to +0.162); perimeter vs severity response +0.732
+Agreement beyond habitat openness (AVONET Habitat.Density as classes, ranks residualised):
+   perimeter: species 45; rank correlation within habitat-density classes +0.388 (95% +0.107 to +0.642); habitat density vs meta-analysis effect +0.308
+   severity: species 22; rank correlation within habitat-density classes +0.676 (95% +0.396 to +0.828); habitat density vs meta-analysis effect +0.453
+
+Transcription spot-check, 10 random rows (parsed | raw table text):
+   Red-bellied Woodpecker
+      parsed: - | 0.3 (-0.06,0.74) 13 | 0.37 (0.37,0.37) 2 | -
+      table:  - | 0.3 (-0.06,0.74) 13 | 0.37 (0.37,0.37) 2 | -
+   Scarlet Tanager
+      parsed: - | - | 0.22 (-0.23,0.77) 2 | 0.25 (-0.36,1.04) 2
+      table:  - | - | 0.22 (-0.23,0.77) 2 | 0.25 (-0.36,1.04) 2
+   Pileated Woodpecker
+      parsed: - | 0.04 (-0.44,0.65) 3 | 0.43 (-0.29,1.31) 2 | 0.65 (-0.37,2.02) 2
+      table:  - | 0.04 (-0.44,0.65) 3 | 0.43 (-0.29,1.31) 2 | 0.65 (-0.37,2.02) 2
+   Calliope Hummingbird
+      parsed: 0.04 (-0.23,0.33) 2 | 0.13 (-0.2,0.43) 4 | - | -
+      table:  0.04 (-0.23,0.33) 2 | 0.13 (-0.2,0.43) 4 | - | -
+   Cassin's Finch
+      parsed: 0.26 (-0.02,0.52) 4 | 0.32 (0.22,0.46) 5 | - | -
+      table:  0.26 (-0.02,0.52) 4 | 0.32 (0.22,0.46) 5 | - | -
+   Eastern Wood-pewee
+      parsed: - | 0.64 (0.4,1.02) 9 | 0.97 (0.65,1.23) 2 | 4.6 (1.5,7.39) 2
+      table:  - | 0.64 (0.4,1.02) 9 | 0.97 (0.65,1.23) 2 | 4.6 (1.5,7.39) 2
+   American Robin
+      parsed: 0.03 (-0.4,0.41) 8 | 0.13 (-0.17,0.45) 17 | - | -
+      table:  0.03 (-0.4,0.41) 8 | 0.13 (-0.17,0.45) 17 | - | -
+   Fox Sparrow
+      parsed: 0.16 (-0.33,0.32) 2 | - | - | -
+      table:  0.16 (-0.33,0.32) 2 | - | - | -
+   Black-headed Grosbeak
+      parsed: -0.09 (-0.47,0.39) 5 | 0.48 (0.21,0.72) 8 | - | -
+      table:  -0.09 (-0.47,0.39) 5 | 0.48 (0.21,0.72) 8 | - | -
+   Red Crossbill
+      parsed: 0.04 (-0.41,0.22) 4 | 0.12 (-0.13,0.37) 8 | - | -
+      table:  0.04 (-0.41,0.22) 4 | 0.12 (-0.13,0.37) 8 | - | -
+
+[data\processed\fire_lit\test_output.txt]
+   -> PASS
+C1 perimeter response vs high-severity effect (non-focal): species 45; Spearman +0.477 (95% +0.231 to +0.674) -> PASS
+C2 severity response vs high-severity effect (non-focal): species 22; Spearman +0.724 (95% +0.495 to +0.856) -> PASS
+S1 sign agreement where the meta-analysis interval excludes 0: 16/21 = 0.76 (95% 0.55 to 0.89) -> PASS
+-> predict.py selftest
+self-test beta 1.0: eligible fires 90 (20794 after-fire checklists); mean within-fire AUC baseline 0.631, full 0.650; gain +0.0193 (95% +0.0115 to +0.0272) -> PREDICTIVE VALUE (negligible)
+   pooled out-of-fold AUC 0.708 -> 0.718; log-loss skill +0.0116
+self-test beta 0.0: eligible fires 91 (20808 after-fire checklists); mean within-fire AUC baseline 0.622, full 0.621; gain -0.0007 (95% -0.0025 to +0.0008) -> no predictive value shown (negligible)
+   pooled out-of-fold AUC 0.712 -> 0.711; log-loss skill -0.0002
+self-test: beta 1.0 interval above 0 True; beta 0 interval covers 0 and |mean| < 0.01 True -> PASS
+
+-> predict.py run
+checklists 31615 (after 20834, before 10781), fires 95
+open: eligible fires 89 (20759 after-fire checklists); mean within-fire AUC baseline 0.840, full 0.843; gain +0.0029 (95% -0.0009 to +0.0069) -> no predictive value shown (negligible)
+   pooled out-of-fold AUC 0.826 -> 0.833; log-loss skill +0.0194
+   placebo (before-fire checklists, future severity): fires 82, gain -0.0001 (95% -0.0017 to +0.0018)
+   after minus before, fires eligible in both (80): +0.0034 (95% -0.0015 to +0.0081) -> not shown to come from the fire
+canopy: eligible fires 80 (20404 after-fire checklists); mean within-fire AUC baseline 0.811, full 0.809; gain -0.0020 (95% -0.0052 to +0.0005) -> no predictive value shown (negligible)
+   pooled out-of-fold AUC 0.833 -> 0.832; log-loss skill -0.0024
+   placebo (before-fire checklists, future severity): fires 78, gain -0.0003 (95% -0.0065 to +0.0063)
+   after minus before, fires eligible in both (71): -0.0012 (95% -0.0084 to +0.0062) -> not shown to come from the fire
+
+-> audit.py predict
+ithin-fire gain +0.0087
+   Observed (preregistered run): mean gain +0.0029, weighted by checklists +0.0061, median +0.0023
+   pilot (2012-2019) fires 44: mean +0.0010, weighted -0.0002
+   confirmation (2020-2022) fires 45: mean +0.0048, weighted +0.0098
+   fires with 14-44 checklists: 23 fires, mean gain -0.0057
+   fires with 44-110 checklists: 22 fires, mean gain -0.0020
+   fires with 110-213 checklists: 22 fires, mean gain +0.0145
+   fires with 213-2152 checklists: 22 fires, mean gain +0.0052
+
+canopy: after-fire coefficients given the baseline: high -0.377, moderate -0.118, log richness +1.372; with fire effects: high -0.291. Raw share low / moderate / high: 0.29 / 0.29 / 0.25
+   Power at the real structure: outcomes simulated from the fitted fire-effects model (real richness,
+   years-since and moderate effects), high coefficient set to b; procedure as preregistered; 2 data sets each.
+   b=0.0: eligible fires 78 (20213 after-fire checklists); mean within-fire AUC baseline 0.789, full 0.790; gain +0.0010 (95% -0.0005 to +0.0028) -> no predictive value shown (negligible)
+   pooled out-of-fold AUC 0.835 -> 0.834; log-loss skill -0.0008
+   b=0.0: eligible fires 81 (20422 after-fire checklists); mean within-fire AUC baseline 0.785, full 0.785; gain -0.0003 (95% -0.0017 to +0.0010) -> no predictive value shown (negligible)
+   pooled out-of-fold AUC 0.837 -> 0.837; log-loss skill +0.0003
+   => b=0.0: mean within-fire gain +0.0003
+   b=0.5: eligible fires 81 (20427 after-fire checklists); mean within-fire AUC baseline 0.799, full 0.800; gain +0.0012 (95% -0.0006 to +0.0031) -> no predictive value shown (negligible)
+   pooled out-of-fold AUC 0.836 -> 0.836; log-loss skill +0.0003
+   b=0.5: eligible fires 80 (20397 after-fire checklists); mean within-fire AUC baseline 0.796, full 0.800; gain +0.0040 (95% +0.0009 to +0.0071) -> PREDICTIVE VALUE (negligible)
+   pooled out-of-fold AUC 0.834 -> 0.836; log-loss skill +0.0040
+   => b=0.5: mean within-fire gain +0.0026
+   b=1.03: eligible fires 79 (20348 after-fire checklists); mean within-fire AUC baseline 0.800, full 0.808; gain +0.0072 (95% +0.0038 to +0.0110) -> PREDICTIVE VALUE (negligible)
+   pooled out-of-fold AUC 0.837 -> 0.842; log-loss skill +0.0110
+   b=1.03: eligible fires 82 (20453 after-fire checklists); mean within-fire AUC baseline 0.796, full 0.807; gain +0.0103 (95% +0.0070 to +0.0138) -> PREDICTIVE VALUE (negligible)
+   pooled out-of-fold AUC 0.839 -> 0.844; log-loss skill +0.0142
+   => b=1.03: mean within-fire gain +0.0087
+   Observed (preregistered run): mean gain -0.0020, weighted by checklists -0.0029, median +0.0003
+   pilot (2012-2019) fires 38: mean -0.0056, weighted -0.0055
+   confirmation (2020-2022) fires 42: mean +0.0012, weighted -0.0014
+   fires with 18-57 checklists: 20 fires, mean gain -0.0004
+   fires with 57-126 checklists: 20 fires, mean gain -0.0037
+   fires with 126-294 checklists: 20 fires, mean gain -0.0032
+   fires with 294-2152 checklists: 20 fires, mean gain -0.0007
+
+[data\processed\fire_predict\run.txt]
+open: eligible fires 89 (20759 after-fire checklists); mean within-fire AUC baseline 0.840, full 0.843; gain +0.0029 (95% -0.0009 to +0.0069) -> no predictive value shown (negligible)
+   placebo (before-fire checklists, future severity): fires 82, gain -0.0001 (95% -0.0017 to +0.0018)
+canopy: eligible fires 80 (20404 after-fire checklists); mean within-fire AUC baseline 0.811, full 0.809; gain -0.0020 (95% -0.0052 to +0.0005) -> no predictive value shown (negligible)
+   placebo (before-fire checklists, future severity): fires 78, gain -0.0003 (95% -0.0065 to +0.0063)
+   (skipped: r4_recovery.py build)
+-> r4_recovery.py check
+which              post_none  pre_none
+share_equal count     95.000    95.000
+            mean       1.000     1.000
+            std        0.000     0.000
+            min        1.000     1.000
+            25%        1.000     1.000
+            50%        1.000     1.000
+            75%        1.000     1.000
+            max        1.000     1.000
+valid_new   count     95.000    95.000
+            mean       0.992     0.993
+            std        0.046     0.041
+            min        0.598     0.610
+            25%        1.000     1.000
+            50%        1.000     1.000
+            75%        1.000     1.000
+            max        1.000     1.000
+valid_ref   count     95.000    95.000
+            mean       0.992     0.993
+            std        0.046     0.041
+            min        0.598     0.610
+            25%        1.000     1.000
+            50%        1.000     1.000
+            75%        1.000     1.000
+            max        1.000     1.000
+fires 95 | failing the check: []
+
+-> r4_recovery.py traj
+R4a: fires 95; share of the first-year deficit still missing, median [IQR] across fires
+
+NBR
+                count   25%   50%   75%
+class    since                         
+high     1       92.0  1.00  1.00  1.00
+         2       92.0  0.64  0.71  0.79
+         3       92.0  0.48  0.58  0.70
+         4       83.0  0.41  0.52  0.61
+         5       64.0  0.34  0.47  0.56
+low      1       66.0  1.00  1.00  1.00
+         2       66.0  0.39  0.95  1.32
+         3       66.0  0.42  0.74  1.34
+         4       62.0  0.16  0.58  1.20
+         5       51.0  0.40  0.76  1.28
+moderate 1       95.0  1.00  1.00  1.00
+         2       95.0  0.64  0.78  0.89
+         3       95.0  0.54  0.66  0.83
+         4       86.0  0.44  0.62  0.78
+         5       67.0  0.42  0.60  0.73
+
+NDVI
+                count   25%   50%   75%
+class    since                         
+high     1       92.0  1.00  1.00  1.00
+         2       92.0  0.62  0.73  0.81
+         3       92.0  0.50  0.61  0.70
+         4       83.0  0.45  0.54  0.65
+         5       64.0  0.43  0.51  0.62
+low      1       55.0  1.00  1.00  1.00
+         2       55.0  0.30  0.63  0.99
+         3       55.0  0.28  0.68  1.00
+         4       51.0  0.24  0.67  0.99
+         5       43.0  0.39  0.63  1.12
+moderate 1       95.0  1.00  1.00  1.00
+         2       95.0  0.63  0.76  0.90
+         3       95.0  0.53  0.69  0.83
+         4       86.0  0.50  0.63  0.78
+         5       67.0  0.47  0.65  0.76
+
+-> r4_recovery.py test
+es 21858, fires 95; by years since fire {1: 3180, 2: 4177, 3: 4690, 4: 5009, 5: 4802}
+   R_t (per 0.1 NBR) median [IQR] at cells with S1 >= 0.762: +2.39 [+1.12 to +3.75]
+   primary, open: checklists 21696, fires 94
+      S1        +0.011 (95% -0.045 to +0.066)  odds x1.01
+      R_t       +0.064 (95% +0.001 to +0.127)  odds x1.07
+      pre_NBR   -0.009 (95% -0.058 to +0.040)  odds x0.99
+      log_rich  +1.696 (95% +1.559 to +1.834)  odds x5.45
+   primary, canopy: checklists 21079, fires 88
+      S1        -0.004 (95% -0.070 to +0.062)  odds x1.00
+      R_t       -0.112 (95% -0.251 to +0.027)  odds x0.89
+      pre_NBR   +0.227 (95% +0.159 to +0.296)  odds x1.26
+      log_rich  +1.684 (95% +1.483 to +1.884)  odds x5.39
+
+sample gate: ok; positive control (open S1 > 0): FAILS
+R4b -> INCONCLUSIVE
+
+reported without a rule:
+   greening G_t in place of R_t, open: checklists 21696, fires 94
+      S1        +0.037 (95% -0.027 to +0.101)  odds x1.04
+      G_t       -0.105 (95% -0.223 to +0.014)  odds x0.90
+      pre_NBR   -0.015 (95% -0.067 to +0.037)  odds x0.99
+      log_rich  +1.703 (95% +1.571 to +1.836)  odds x5.49
+   with S1 x R_t, open: checklists 21696, fires 94
+      S1        +0.041 (95% -0.045 to +0.126)  odds x1.04
+      R_t       +0.087 (95% -0.013 to +0.187)  odds x1.09
+      S1xR_t    -0.002 (95% -0.005 to +0.000)  odds x1.00
+      pre_NBR   -0.030 (95% -0.088 to +0.027)  odds x0.97
+      log_rich  +1.711 (95% +1.584 to +1.838)  odds x5.53
+   greening G_t in place of R_t, canopy: checklists 21079, fires 88
+      S1        -0.020 (95% -0.082 to +0.042)  odds x0.98
+      G_t       -0.052 (95% -0.217 to +0.112)  odds x0.95
+      pre_NBR   +0.233 (95% +0.166 to +0.301)  odds x1.26
+      log_rich  +1.680 (95% +1.484 to +1.877)  odds x5.37
+   with S1 x R_t, canopy: checklists 21079, fires 88
+      S1        -0.019 (95% -0.069 to +0.031)  odds x0.98
+      R_t       -0.119 (95% -0.265 to +0.027)  odds x0.89
+      S1xR_t    +0.002 (95% +0.000 to +0.004)  odds x1.00
+      pre_NBR   +0.236 (95% +0.174 to +0.299)  odds x1.27
+      log_rich  +1.685 (95% +1.482 to +1.889)  odds x5.39
+   canopy, checklists at high initial severity only: checklists 1450, fires 46
+      S1        +0.030 (95% +0.009 to +0.050)  odds x1.03
+      R_t       -0.209 (95% -0.391 to -0.026)  odds x0.81
+      pre_NBR   +0.167 (95% -0.020 to +0.353)  odds x1.18
+      log_rich  +2.373 (95% +2.000 to +2.746)  odds x10.73
+   270 m (3 x 3 mean), open: checklists 21718, fires 94
+      S1        +0.037 (95% -0.094 to +0.169)  odds x1.04
+      R_t       +0.016 (95% -0.015 to +0.047)  odds x1.02
+      pre_NBR   -0.031 (95% -0.116 to +0.054)  odds x0.97
+      log_rich  +1.703 (95% +1.560 to +1.846)  odds x5.49
+   270 m (3 x 3 mean), canopy: checklists 21101, fires 88
+      S1        -0.031 (95% -0.122 to +0.061)  odds x0.97
+      R_t       -0.069 (95% -0.112 to -0.027)  odds x0.93
+      pre_NBR   +0.414 (95% +0.303 to +0.525)  odds x1.51
+      log_rich  +1.719 (95% +1.554 to +1.883)  odds x5.58
+
+-> r2_stats.py s6
+S6 severity by fire set (median [IQR] across fires):
+   area_ha       pilot (2012-2019, 47) 1.98e+04 [9.22e+03-3.81e+04] | confirmation (2020-2022, 48) 3.31e+04 [1.21e+04-7.4e+04] | Mann-Whitney p 0.0318
+   high_share    pilot (2012-2019, 47) 0.306 [0.195-0.394] | confirmation (2020-2022, 48) 0.412 [0.243-0.493] | Mann-Whitney p 0.0101
+   median_rdnbr  pilot (2012-2019, 47) 433 [291-517] | confirmation (2020-2022, 48) 528 [348-631] | Mann-Whitney p 0.0553
+   aw_patch_ha   pilot (2012-2019, 47) 1.12e+03 [288-2.32e+03] | confirmation (2020-2022, 48) 3.33e+03 [781-1.25e+04] | Mann-Whitney p 0.00411
+
+-> r2_stats.py s3
+
+S3, family of 7 tests (p from estimate and 95% interval, normal approximation):
+     test    est     lo     hi         p    p_holm  significant_holm
+  H1 open  0.342  0.186  0.573 0.0005318  0.002127              True
+H1 canopy -0.239 -0.518 -0.092   0.02786   0.05572             False
+  H2 open    0.4   0.13   0.62  0.001374  0.004123              True
+H2 canopy   -0.1  -0.44   0.25      0.57      0.57             False
+  H3 open  1.032  0.616  1.448  1.16e-06 8.122e-06              True
+H3 canopy -0.459 -0.676 -0.243 3.247e-05 0.0001624              True
+       H4  0.398  0.122  0.466 5.751e-06 3.451e-05              True
+
+S3, family of 8 tests (p from estimate and 95% interval, normal approximation):
+                                      test    est     lo     hi         p    p_holm  significant_holm
+                                   H1 open  0.342  0.186  0.573 0.0005318  0.002659              True
+                                 H1 canopy -0.239 -0.518 -0.092   0.02786   0.08358             False
+                                   H2 open    0.4   0.13   0.62  0.001374  0.005497              True
+                                 H2 canopy   -0.1  -0.44   0.25      0.57      0.57             False
+                                   H3 open  1.032  0.616  1.448  1.16e-06 9.282e-06              True
+                                 H3 canopy -0.459 -0.676 -0.243 3.247e-05 0.0001948              True
+                                        H4  0.398  0.122  0.466 5.751e-06 4.026e-05              True
+time-deepening (canopy, yrs 3-5 minus 1-2)  0.134 -0.025  0.264   0.06913    0.1383             False
+
+[data\processed\fire_r4\test.txt]
+sample gate: ok; positive control (open S1 > 0): FAILS
+[data\processed\fire_h3h4\r2_s3.txt]
+
+S3, family of 7 tests (p from estimate and 95% interval, normal approximation):
+     test    est     lo     hi         p    p_holm  significant_holm
+  H1 open  0.342  0.186  0.573 0.0005318  0.002127              True
+H1 canopy -0.239 -0.518 -0.092   0.02786   0.05572             False
+  H2 open    0.4   0.13   0.62  0.001374  0.004123              True
+H2 canopy   -0.1  -0.44   0.25      0.57      0.57             False
+  H3 open  1.032  0.616  1.448  1.16e-06 8.122e-06              True
+H3 canopy -0.459 -0.676 -0.243 3.247e-05 0.0001624              True
+       H4  0.398  0.122  0.466 5.751e-06 3.451e-05              True
+-> ebd.py selftest
+E1: planted inside x after +0.8, estimated +0.86
+E2: planted high x after +1.0, estimated +0.93 (+0.96 with observer effects)
+self-test passes
+
+   (skipped: ebd.py zones)
+-> ebd.py load C:\Users\benus\Documents\Uni\Geoökologie\Remote Sensing\Project\data\raw\ebd
+reading ebd_US-AZ_200801_202512_smp_relOct-2026_sampling.txt
+reading ebd_US-CA_200801_202512_smp_relOct-2026_sampling.txt
+reading ebd_US-CO_200801_202512_smp_relOct-2026_sampling.txt
+reading ebd_US-ID_200801_202512_smp_relOct-2026_sampling.txt
+reading ebd_US-MT_200801_202512_smp_relOct-2026_sampling.txt
+reading ebd_US-NM_200801_202512_smp_relOct-2026_sampling.txt
+reading ebd_US-NV_200801_202512_smp_relOct-2026_sampling.txt
+reading ebd_US-OR_200801_202512_smp_relOct-2026_sampling.txt
+reading ebd_US-TX_200801_202512_smp_relOct-2026_sampling.txt
+reading ebd_US-UT_200801_202512_smp_relOct-2026_sampling.txt
+reading ebd_US-WA_200801_202512_smp_relOct-2026_sampling.txt
+reading ebd_US-WY_200801_202512_smp_relOct-2026_sampling.txt
+events in a zone and window: 316882; fire-event rows: 337192
+reading ebd_US-AZ_200801_202512_smp_relOct-2026.txt
+reading ebd_US-CA_200801_202512_smp_relOct-2026.txt
+reading ebd_US-CO_200801_202512_smp_relOct-2026.txt
+reading ebd_US-ID_200801_202512_smp_relOct-2026.txt
+reading ebd_US-MT_200801_202512_smp_relOct-2026.txt
+reading ebd_US-NM_200801_202512_smp_relOct-2026.txt
+reading ebd_US-NV_200801_202512_smp_relOct-2026.txt
+reading ebd_US-OR_200801_202512_smp_relOct-2026.txt
+reading ebd_US-TX_200801_202512_smp_relOct-2026.txt
+reading ebd_US-UT_200801_202512_smp_relOct-2026.txt
+reading ebd_US-WA_200801_202512_smp_relOct-2026.txt
+reading ebd_US-WY_200801_202512_smp_relOct-2026.txt
+wrote C:\Users\benus\Documents\Uni\Geoökologie\Remote Sensing\Project\data\processed\fire_ebd\checklists_ebd.csv (337192 rows)
+
+-> ebd.py run
+eed >= 80%)
+   E1 sample: 20389 inside, 28432 of 147203 ring checklists in the matched ring
+
+Controls (fire-level detection-rate BACI, matched ring)
+   Black-backed Woodpecker (should rise): median +1.572 [+0.805, +1.773], 21 fires
+   waterbirds (should not move): median +0.348 [-0.427, +0.680], 36 fires
+   positive control passes, negative control passes
+
+E1: burn vs ring, with effort
+   open, matched ring: inside_after +0.960 [+0.616, +1.304], OR 2.61, p = 4.6e-08 (38494 checklists, 36 fires)
+   open, whole ring (secondary): inside_after +0.735 [+0.450, +1.020], OR 2.08, p = 4.3e-07 (133701 checklists, 49 fires)
+   canopy, matched ring: inside_after -0.512 [-0.663, -0.361], OR 0.60, p = 3.1e-11 (38494 checklists, 36 fires)
+   canopy, whole ring (secondary): inside_after -0.349 [-0.541, -0.157], OR 0.71, p = 0.00036 (133701 checklists, 49 fires)
+
+E4: dose at fire level (H2), with effort: Spearman of fire contrast vs high-severity share
+   open: rho +0.28 [-0.06, +0.57], p = 0.093 (36 fires)
+   canopy: rho +0.02 [-0.29, +0.35], p = 0.91 (36 fires)
+   filters (complete, stationary/travelling, 5-300 min, <= 1.0 km, <= 10 observers, one per group): 337192 -> 103941 rows; 61413 dropped for missing effort
+
+E2: local severity with effort (270 m, travelling <= 1 km)
+   open: high_after +2.575 [+1.963, +3.186], OR 13.13, p = 1.6e-16 (12132 checklists, 92 fires)
+   canopy: high_after -0.946 [-1.690, -0.201], OR 0.39, p = 0.013 (11975 checklists, 85 fires)
+
+E3: places birded before and after (6648 checklists, 76 fires, 132 after-fire checklists at high severity)
+   model A, open: high_after +2.659 [+1.512, +3.806], OR 14.28, p = 5.6e-06 (6353 checklists, 64 fires)
+   model B (observer effects), open: high_after +841254156028086.250 [+nan, +nan], OR inf, p = nan (6353 checklists, 64 fires)  <- not estimable (separation or no finite interval)
+   model A, canopy (reported only): high_after -1.184 [-2.760, +0.393], OR 0.31, p = 0.14 (6280 checklists, 57 fires)
+
+Verdicts
+   E3-B open not estimable: inconclusive, not a failure
+   E1: open holds, canopy holds
+   E2: open holds, canopy holds
+   E4: open fails, canopy fails
+   E3: holds within places; within observers inconclusive (model B not estimable)
+   Holm-adjusted p: {'E1 open': 0.0, 'E1 canopy': 0.0, 'E4 open': 0.28, 'E4 canopy': 1.0, 'E2 open': 0.0, 'E2 canopy': 0.0512, 'E3-A open': 0.0, 'E3-B open': 1.0}
+
+Exploratory (no rules)
+   E2 open at 90 m: high_after +1.713 [+1.206, +2.220], OR 5.55, p = 3.6e-11 (11701 checklists, 92 fires)
+   E2 open at 450 m: high_after +2.150 [+1.600, +2.699], OR 8.58, p = 1.7e-14 (12169 checklists, 93 fires)
+   E2 open, era-specific thresholds: high_after +2.563 [+1.431, +3.694], OR 12.97, p = 9e-06 (12132 checklists, 92 fires)
+   E2 open, travelling <= 5 km: high_after +2.046 [+1.440, +2.652], OR 7.74, p = 3.6e-11 (19970 checklists, 95 fires)
+   effort shift in log_dur: inside x after +0.008 [-0.145, +0.161]
+   effort shift in log_dist: inside x after -0.036 [-0.093, +0.021]
+
+[data\processed\fire_ebd\run_log.txt]
+Linkage: 92.2% of the 33725 earlier H3 checklists are in this extract (need >= 80%)
+   positive control passes, negative control passes
+E1: burn vs ring, with effort
+   open, matched ring: inside_after +0.960 [+0.616, +1.304], OR 2.61, p = 4.6e-08 (38494 checklists, 36 fires)
+   canopy, matched ring: inside_after -0.512 [-0.663, -0.361], OR 0.60, p = 3.1e-11 (38494 checklists, 36 fires)
+E4: dose at fire level (H2), with effort: Spearman of fire contrast vs high-severity share
+   open: rho +0.28 [-0.06, +0.57], p = 0.093 (36 fires)
+   canopy: rho +0.02 [-0.29, +0.35], p = 0.91 (36 fires)
+E2: local severity with effort (270 m, travelling <= 1 km)
+   open: high_after +2.575 [+1.963, +3.186], OR 13.13, p = 1.6e-16 (12132 checklists, 92 fires)
+   canopy: high_after -0.946 [-1.690, -0.201], OR 0.39, p = 0.013 (11975 checklists, 85 fires)
+E3: places birded before and after (6648 checklists, 76 fires, 132 after-fire checklists at high severity)
+   model A, open: high_after +2.659 [+1.512, +3.806], OR 14.28, p = 5.6e-06 (6353 checklists, 64 fires)
+   E1: open holds, canopy holds
+   E2: open holds, canopy holds
+   E4: open fails, canopy fails
+   E3: holds within places; within observers inconclusive (model B not estimable)
+-> ebd_audit.py explore
+EXPLORATORY analyses listed in EBD_PREREGISTRATION.md (no rules). Code: ebd_audit.py explore.
+
+   filters (complete, stationary/travelling, 5-300 min, <= 5.0 km, <= 10 observers, one per group): 337192 -> 168253 rows; 61413 dropped for missing effort
+   filters (complete, stationary/travelling, 5-300 min, <= 1.0 km, <= 10 observers, one per group): 337192 -> 103941 rows; 61413 dropped for missing effort
+
+E3 at other spatial scales (blocks stay 270 m; severity averaged over 1 x 1 or 5 x 5 cells)
+  90 m: 6648 checklists, 76 fires, 170 after-fire high
+   model A, open, 90 m: high_after +1.444 [+0.628, +2.261], OR 4.24, p = 0.00053 (6159 checklists, 64 fires)
+   model B, open, 90 m: high_after +1192772272910719.750 [+nan, +nan], OR inf, p = nan (6159 checklists, 64 fires)  <- not estimable (separation or no finite interval)
+   model A, canopy, 90 m: high_after -0.467 [-1.674, +0.740], OR 0.63, p = 0.45 (6107 checklists, 56 fires)
+  450 m: 6648 checklists, 76 fires, 127 after-fire high
+   model A, open, 450 m: high_after +2.280 [+1.232, +3.328], OR 9.77, p = 2e-05 (6363 checklists, 64 fires)
+   model B, open, 450 m: high_after +974656955686954.000 [+nan, +nan], OR inf, p = nan (6363 checklists, 64 fires)  <- not estimable (separation or no finite interval)
+   model A, canopy, 450 m: high_after -1.410 [-3.194, +0.373], OR 0.24, p = 0.12 (6292 checklists, 58 fires)
+
+H4 on complete checklists: species BACI (matched ring, <= 5 km) against AVONET habitat density
+  species with >= 8 eligible fires: 64 of 114; fires used: 36
+  Spearman response vs density (1 dense, 3 open): +0.454, p = 0.00017
+  dense: median -0.233 (21 species)
+  semi-open: median +0.242 (35 species)
+  open: median +0.089 (8 species)
+  bootstrap 95% interval (percentile): +0.191 to +0.508; basic: +0.399 to +0.716; bootstrap mean +0.373 (2000 draws)
+  agreement with the GBIF species responses (H4): Spearman +0.615, p = 6.3e-08, 64 species
+  strongest declines: Dryocopus pileatus -0.98, Chamaea fasciata -0.90, Setophaga occidentalis -0.86, Catharus ustulatus -0.70, Poecile rufescens -0.58
+  strongest increases: Calypte anna +0.94, Callipepla californica +0.92, Zenaida macroura +0.85, Haemorhous mexicanus +0.77, Myiarchus cinerascens +0.77
+
+-> ebd_audit.py attack
+ 7e-18 (12132 checklists, 92 fires)
+   canopy, no richness: high_after -0.603 [-1.285, +0.079], OR 0.55, p = 0.083 (11975 checklists, 85 fires)
+   E1 without effort covariates (as close as possible to the GBIF contrast):
+   open, E1 no effort: inside_after +0.843 [+0.484, +1.202], OR 2.32, p = 4.2e-06 (38494 checklists, 36 fires)
+   canopy, E1 no effort: inside_after -0.496 [-0.668, -0.325], OR 0.61, p = 1.4e-08 (38494 checklists, 36 fires)
+
+5. Detectability: does a checklist record more species at high severity after the fire?
+   log richness, high x after: +0.207 (+0.026 to +0.389), i.e. x1.23 species
+   water, E2 model: high_after +0.651 [-0.432, +1.734], OR 1.92, p = 0.24 (10802 checklists, 67 fires)
+   bbwo, E2 model: high_after +3.028 [+2.106, +3.951], OR 20.66, p = 1.2e-10 (3638 checklists, 33 fires)
+
+6. Leave one 1° cell out (range of the estimate)
+   E2 open: +2.450 to +2.814 over 65 cells; interval above 0 in 65 of 65; weakest without 37_-123: +2.450 (+1.846 to +3.054)
+   E2 canopy: -1.323 to -0.752 over 65 cells; interval below 0 in 65 of 65; weakest without 44_-122: -0.752 (-1.451 to -0.053)
+   E1 open: +0.830 to +1.023 over 65 cells; interval above 0 in 65 of 65; weakest without 38_-121: +0.830 (+0.530 to +1.130)
+   E1 canopy: -0.539 to -0.475 over 65 cells; interval below 0 in 65 of 65; weakest without 35_-112: -0.475 (-0.611 to -0.338)
+
+7. E3 with observer random intercepts (variational Bayes; fire-period fixed effects, effort, log richness)
+   open, high x after: +2.721 (95% +2.286 to +3.157); observer SD 0.82; 6353 checklists, 2070 observers, 64 fires
+   high-severity after-fire checklists 130 from 83 observers
+
+8. Which fires enter E1 (>= 20 complete checklists in each cell, matched ring)?
+   not in E1: 59 fires; median 48,885 acres; 2020-2022: 42%; high-severity share median 0.23; California 31%
+   in E1: 36 fires; median 106,041 acres; 2020-2022: 64%; high-severity share median 0.30; California 53%
+
+9. Power of E4 (36 fires) for the GBIF H2 size, rho = 0.40 (Fisher z, two-sided 5%)
+   n = 36: power 0.68; detectable rho at 80% power 0.45
+
+10. E2 as probabilities: high-severity checklists after the fire, model prediction with and without high x after
+   open: 588 checklists; observed share 0.64; predicted 0.64, without the post-fire high-severity effect 0.22
+   canopy: 586 checklists; observed share 0.18; predicted 0.18, without the post-fire high-severity effect 0.31
+
+11. GBIF local-severity model on checklists inside the exact perimeter (QC trap of 2026-11-22)
+   GBIF checklists 33725; inside the exact perimeter 31020
+   open, all (as reported): high x after +1.032 (+0.616 to +1.448), OR 2.81; 33368 checklists, 95 fires
+   open, exact perimeter: high x after +1.032 (+0.598 to +1.466), OR 2.81; 30740 checklists, 95 fires
+   canopy, all (as reported): high x after -0.459 (-0.676 to -0.243), OR 0.63; 33105 checklists, 94 fires
+   canopy, exact perimeter: high x after -0.451 (-0.684 to -0.218), OR 0.64; 30486 checklists, 94 fires
+
+-> ebd_audit.py event
+   filters (complete, stationary/travelling, 5-300 min, <= 5.0 km, <= 10 observers, one per group): 337192 -> 168253 rows; 61413 dropped for missing effort
+   filters (complete, stationary/travelling, 5-300 min, <= 1.0 km, <= 10 observers, one per group): 337192 -> 103941 rows; 61413 dropped for missing effort
+wrote C:\Users\benus\Documents\Uni\Geoökologie\Remote Sensing\Project\data\processed\fire_ebd\event_ebd.csv
+
+-> ebd_audit.py boot 499
+POST HOC pairs cluster bootstrap over 1° cells: 499 draws, 499 to go, 6 workers
+   50 draws
+   100 draws
+   150 draws
+   200 draws
+   250 draws
+   300 draws
+   350 draws
+   400 draws
+   450 draws
+   E1 open: percentile 95% +0.581 to +1.263; share of draws on the expected side 1.000; 499 valid of 499
+   E1 canopy: percentile 95% -0.699 to -0.350; share of draws on the expected side 1.000; 499 valid of 499
+   E2 open: percentile 95% +2.037 to +3.272; share of draws on the expected side 1.000; 499 valid of 499
+   E2 canopy: percentile 95% -1.724 to -0.310; share of draws on the expected side 0.996; 499 valid of 499
+
+[data\processed\fire_ebd\explore.txt]
+   model A, open, 90 m: high_after +1.444 [+0.628, +2.261], OR 4.24, p = 0.00053 (6159 checklists, 64 fires)
+   model A, open, 450 m: high_after +2.280 [+1.232, +3.328], OR 9.77, p = 2e-05 (6363 checklists, 64 fires)
+  Spearman response vs density (1 dense, 3 open): +0.454, p = 0.00017
+  agreement with the GBIF species responses (H4): Spearman +0.615, p = 6.3e-08, 64 species
+[data\processed\fire_ebd\attack.txt]
+   open, placebo: high_after +0.961 [+0.222, +1.700], OR 2.61, p = 0.011 (3696 checklists, 72 fires)
+   canopy, placebo: high_after -0.153 [-0.793, +0.486], OR 0.86, p = 0.64 (3697 checklists, 72 fires)
+   open, no richness: high_after +2.404 [+1.857, +2.951], OR 11.06, p = 7e-18 (12132 checklists, 92 fires)
+   canopy, no richness: high_after -0.603 [-1.285, +0.079], OR 0.55, p = 0.083 (11975 checklists, 85 fires)
+   log richness, high x after: +0.207 (+0.026 to +0.389), i.e. x1.23 species
+   E2 open: +2.450 to +2.814 over 65 cells; interval above 0 in 65 of 65; weakest without 37_-123: +2.450 (+1.846 to +3.054)
+   E2 canopy: -1.323 to -0.752 over 65 cells; interval below 0 in 65 of 65; weakest without 44_-122: -0.752 (-1.451 to -0.053)
+   E1 open: +0.830 to +1.023 over 65 cells; interval above 0 in 65 of 65; weakest without 38_-121: +0.830 (+0.530 to +1.130)
+   E1 canopy: -0.539 to -0.475 over 65 cells; interval below 0 in 65 of 65; weakest without 35_-112: -0.475 (-0.611 to -0.338)
+   open, high x after: +2.721 (95% +2.286 to +3.157); observer SD 0.82; 6353 checklists, 2070 observers, 64 fires
+[data\processed\fire_ebd\boot.txt]
+   E1 open: percentile 95% +0.581 to +1.263; share of draws on the expected side 1.000; 499 valid of 499
+   E1 canopy: percentile 95% -0.699 to -0.350; share of draws on the expected side 1.000; 499 valid of 499
+   E2 open: percentile 95% +2.037 to +3.272; share of draws on the expected side 1.000; 499 valid of 499
+   E2 canopy: percentile 95% -1.724 to -0.310; share of draws on the expected side 0.996; 499 valid of 499
+-> figures.py f0 f1 f2 f3 f12 f5 f13 f8 f7 f11 f14
+wrote f0_workflow
+wrote f1_study_area
+   example fire CA3726212222320200816 CZU AUG LIGHTNING after-fire checklists 2374
+wrote f2_severity_example
+wrote f3_severity_validation
+wrote f12_map_error
+wrote f5_h1_per_fire
+wrote f13_event_study
+wrote f8_robustness
+wrote f7_h4_species
+wrote f11_literature
+wrote f14_ebd
+
+PASS  delta_hand_computed
+PASS  delta_sign_ring
+PASS  fit3_recovers_planted_effect
+PASS  frame_indices_and_offset
+PASS  cbi_classes
+PASS  accuracy_scores_hand_computed
+PASS  error_matrix_columns_sum_to_one
+PASS  mpow_integer_and_fractional
+PASS  draw_follows_error_matrix
+PASS  extrapolation_recovers_curve
+PASS  predict_helpers
+PASS  per_fire_auc_rules
+PASS  wilson_interval
+
+13 of 13 passed
+-> audit.py snapshot
+manifest: 560 files, 996 MB; zip of 180 tables 30.4 MB
+GBIF records used, per stage (overlapping):
+   fire_pilot/birds_full.jsonl: 2,904,776
+   fire_confirm/birds_full.jsonl: 3,587,474
+   fire_s5/birds_full.jsonl: 2,092,004
+   fire_r3/birds_buf5.jsonl: 1,147,101
+   fire_h3h4/records.jsonl (record level): 448,217
+distinct queries (fire x geometry x year): 4,856; records, largest count per query: 7,639,351
+
+end 2026-11-22 20:04:12 (exit 0)

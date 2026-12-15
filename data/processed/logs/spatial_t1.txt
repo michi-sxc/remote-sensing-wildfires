@@ -1,0 +1,9 @@
+T1 H1 against ring bands (48 confirmation fires; evaluability re-applied per band):
+   near ring 2-5 km open:   +0.396 (95% +0.268 to +0.555), fires 45, clusters 39
+   near ring 2-5 km canopy: -0.423 (95% -0.547 to -0.087), fires 33, clusters 28
+   -> HOLDS
+   far ring 5-10 km open:   +0.391 (95% +0.134 to +0.634), fires 48, clusters 41
+   far ring 5-10 km canopy: -0.248 (95% -0.595 to -0.029), fires 37, clusters 32
+   -> HOLDS
+
+T1 -> far-ring rule HOLDS; canopy near minus far -0.175 (far-ring interval half-width 0.283) -> displacement not indicated

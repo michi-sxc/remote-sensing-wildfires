@@ -1,0 +1,7 @@
+S4 odds ratios (exp of log-odds effects):
+   H1 open-country share, inside vs ring, after vs before: x1.41 (95% x1.20 to x1.77), +41% odds
+   H1 canopy share: x0.79 (95% x0.60 to x0.91), -21% odds
+   H3 open-country at high severity after fire: x2.81 (95% x1.85 to x4.25), +181% odds
+   H3 canopy at high severity after fire: x0.63 (95% x0.51 to x0.78), -37% odds
+   H3 open: after the fire, at median richness (11 species), a checklist holds at least one open species with probability 0.71 at high-severity and 0.49 at low-severity locations (mean over 94 fire-periods)
+   H3 canopy: after the fire, at median richness (11 species), a checklist holds at least one canopy species with probability 0.27 at high-severity and 0.31 at low-severity locations (mean over 88 fire-periods)

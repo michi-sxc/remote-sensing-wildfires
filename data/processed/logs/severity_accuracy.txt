@@ -1,0 +1,76 @@
+
+h3 product on firesev plots: 4794 plots, 167 fires
+   confusion matrix (rows map low/moderate/high, columns field low/moderate/high):
+      low         1190    909    154
+      moderate     220    773    226
+      high          46    372    904
+   overall          0.598 (95% 0.562 to 0.629)
+   UA low           0.528 (95% 0.466 to 0.586)
+   UA moderate      0.634 (95% 0.579 to 0.679)
+   UA high          0.684 (95% 0.612 to 0.770)
+   PA low           0.817 (95% 0.749 to 0.877)
+   PA moderate      0.376 (95% 0.305 to 0.441)
+   PA high          0.704 (95% 0.632 to 0.763)
+   quantity dis.    0.174 (95% 0.139 to 0.238)
+   allocation dis.  0.228 (95% 0.181 to 0.254)
+   error matrix P(map | field), columns sum to 1:
+      low        0.817  0.443  0.120
+      moderate   0.151  0.376  0.176
+      high       0.032  0.181  0.704
+
+h3 product on picotte plots: 889 plots, 19 fires
+   confusion matrix (rows map low/moderate/high, columns field low/moderate/high):
+      low          452     84      6
+      moderate      48     91     55
+      high          13     35    105
+   overall          0.729 (95% 0.629 to 0.784)
+   UA low           0.834 (95% 0.722 to 0.888)
+   UA moderate      0.469 (95% 0.404 to 0.531)
+   UA high          0.686 (95% 0.467 to 0.795)
+   PA low           0.881 (95% 0.822 to 0.942)
+   PA moderate      0.433 (95% 0.306 to 0.519)
+   PA high          0.633 (95% 0.452 to 0.745)
+   quantity dis.    0.033 (95% 0.006 to 0.127)
+   allocation dis.  0.238 (95% 0.167 to 0.297)
+   error matrix P(map | field), columns sum to 1:
+      low        0.881  0.400  0.036
+      moderate   0.094  0.433  0.331
+      high       0.025  0.167  0.633
+
+primary product on firesev plots: 4320 plots, 151 fires
+   confusion matrix (rows map low/moderate/high, columns field low/moderate/high):
+      low          664    448     86
+      moderate     511   1304    483
+      high          15    147    662
+   overall          0.609 (95% 0.573 to 0.642)
+   UA low           0.554 (95% 0.484 to 0.628)
+   UA moderate      0.567 (95% 0.514 to 0.617)
+   UA high          0.803 (95% 0.751 to 0.862)
+   PA low           0.558 (95% 0.485 to 0.634)
+   PA moderate      0.687 (95% 0.598 to 0.754)
+   PA high          0.538 (95% 0.468 to 0.600)
+   quantity dis.    0.094 (95% 0.072 to 0.142)
+   allocation dis.  0.297 (95% 0.237 to 0.326)
+   error matrix P(map | field), columns sum to 1:
+      low        0.558  0.236  0.070
+      moderate   0.429  0.687  0.392
+      high       0.013  0.077  0.538
+
+primary product on picotte plots: 889 plots, 19 fires
+   confusion matrix (rows map low/moderate/high, columns field low/moderate/high):
+      low          360     29      3
+      moderate     146    165     92
+      high           7     16     71
+   overall          0.670 (95% 0.624 to 0.698)
+   UA low           0.918 (95% 0.830 to 0.958)
+   UA moderate      0.409 (95% 0.362 to 0.503)
+   UA high          0.755 (95% 0.527 to 0.896)
+   PA low           0.702 (95% 0.649 to 0.770)
+   PA moderate      0.786 (95% 0.652 to 0.870)
+   PA high          0.428 (95% 0.288 to 0.521)
+   quantity dis.    0.217 (95% 0.125 to 0.263)
+   allocation dis.  0.112 (95% 0.063 to 0.221)
+   error matrix P(map | field), columns sum to 1:
+      low        0.702  0.138  0.018
+      moderate   0.285  0.786  0.554
+      high       0.014  0.076  0.428

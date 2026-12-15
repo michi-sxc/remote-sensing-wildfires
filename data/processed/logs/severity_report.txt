@@ -1,0 +1,5 @@
+bootstrap draws: 100; lambda grids used: {'[1.0, 2.0, 3.0]': 94, '[0.5, 1.0, 1.5, 2.0]': 6}
+open: high x after uncorrected +1.086 (bootstrap 95% +0.751 to +1.413); corrected +1.547 (95% +1.094 to +2.187), odds x4.70; attenuation factor 0.70 -> H3 holds after correction
+   moderate x after: uncorrected +0.330, corrected +0.377
+canopy: high x after uncorrected -0.480 (bootstrap 95% -0.816 to -0.287); corrected -0.729 (95% -1.498 to -0.232), odds x0.48; attenuation factor 0.66 -> H3 holds after correction
+   moderate x after: uncorrected +0.184, corrected +0.506

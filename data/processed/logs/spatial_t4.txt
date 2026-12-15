@@ -1,0 +1,10 @@
+
+T4 270 m: checklists with severity 33411; reclassified vs 90 m: 23.2%
+   270 m open  : high x after +1.422 (95% +0.987 to +1.856), odds x4.14; checklists 33399, fires 95
+   270 m canopy: high x after -0.571 (95% -0.974 to -0.169), odds x0.56; checklists 33136, fires 94
+
+T4 450 m: checklists with severity 33411; reclassified vs 90 m: 31.4%
+   450 m open  : high x after +1.553 (95% +1.305 to +1.801), odds x4.73; checklists 33399, fires 95
+   450 m canopy: high x after -0.673 (95% -1.186 to -0.161), odds x0.51; checklists 33136, fires 94
+
+T4 -> HOLDS (open-country high x after above 0 at 270 m and 450 m)

@@ -1,0 +1,149 @@
+class,group,note
+Acantharia,consumer,ciliate or other heterotroph
+Acanthoica_quattrospina,other_phyto,phytoplankton
+Akashiwo,dino_photo,phototroph
+Alexandrium_catenella,dino_photo,phototroph
+Alexandrium_catenella_TAG_doublet,dino_photo,phototroph
+Amoeba,consumer,ciliate or other heterotroph
+Amphidinium,dino_photo,mostly phototrophic
+Amylax,dino_photo,phototroph
+Apedinella,other_phyto,phytoplankton
+Asterionellopsis_glacialis,diatom,diatom
+Bacillariophyceae_morphotype1,diatom,diatom
+Balanion,consumer,ciliate or other heterotroph
+Calciopappus,other_phyto,phytoplankton
+Cerataulina_pelagica,diatom,diatom
+Chaetoceros,diatom,diatom
+Chaetoceros_TAG_external_pennate,diatom,diatom
+Chaetoceros_didymus,diatom,diatom
+Chaetoceros_didymus_TAG_external_flagellate,diatom,diatom
+Chaetoceros_morphotype1,diatom,diatom
+Chaetoceros_socialis,diatom,diatom
+Chaetoceros_tenuissimus,diatom,diatom
+Chrysochromulina,other_phyto,phytoplankton
+Chrysochromulina_lanceolata,other_phyto,phytoplankton
+Ciliophora,consumer,ciliate or other heterotroph
+Copepod_nauplii,consumer,ciliate or other heterotroph
+Corethron_hystrix,diatom,diatom
+Corymbellus,other_phyto,phytoplankton
+Coscinodiscus,diatom,diatom
+Cryptophyta,other_phyto,phytoplankton
+Cylindrotheca,diatom,diatom
+Dactyliosolen_blavyanus,diatom,diatom
+Dactyliosolen_fragilissimus,diatom,diatom
+Delphineis,diatom,diatom
+Dictyocha,other_phyto,phytoplankton
+Dinobryon,other_phyto,phytoplankton
+Dinophysis_acuminata,dino_photo,mixotroph with kleptoplastids
+Dinophysis_norvegica,dino_photo,mixotroph with kleptoplastids
+Ditylum_brightwellii,diatom,diatom
+Emiliania_huxleyi,other_phyto,phytoplankton
+Ephemera,diatom,diatom
+Eucampia,diatom,diatom
+Eucampia_morphytype1,diatom,diatom
+Euglena,other_phyto,phytoplankton
+Euplotes,consumer,ciliate or other heterotroph
+Euplotes_morphotype1,consumer,ciliate or other heterotroph
+Eutintinnus,consumer,ciliate or other heterotroph
+Favella,consumer,ciliate or other heterotroph
+Fragilariopsis,diatom,diatom
+Gonyaulax,dino_photo,phototroph
+Guinardia_delicatula,diatom,diatom
+Guinardia_delicatula_TAG_external_parasite,diatom,diatom
+Guinardia_delicatula_TAG_internal_parasite,diatom,diatom
+Guinardia_flaccida,diatom,diatom
+Guinardia_striata,diatom,diatom
+Gymnodinium,dino_unclear,genus mixes phototrophs and heterotrophs
+Gyrodinium,dino_hetero,mostly heterotrophic
+Hemiaulus,diatom,diatom
+Heterocapsa_rotundata,dino_photo,phototroph
+Karenia,dino_photo,phototroph
+Karenia_TAG_stress,dino_photo,phototroph
+Katodinium_or_Torodinium,dino_hetero,heterotrophs
+Kryptoperidinium_triquetrum,dino_photo,phototroph
+Laboea_strobila,consumer,ciliate or other heterotroph
+Lauderia_annulata,diatom,diatom
+Leegaardiella_ovalis,consumer,ciliate or other heterotroph
+Leptocylindrus,diatom,diatom
+Licmophora,diatom,diatom
+Lingulodinium_polyedra,dino_photo,phototroph
+Margalefidinium,dino_photo,phototroph
+Margalefidinium_TAG_chain,dino_photo,phototroph
+Mesodinium,other_phyto,Mesodinium rubrum carries cryptophyte plastids
+Navicula,diatom,diatom
+Odontella,diatom,diatom
+Ophiaster,other_phyto,phytoplankton
+Oxytoxum,dino_unclear,trophic mode unclear
+Paralia_sulcata,diatom,diatom
+Paratontonia_gracillima,consumer,ciliate or other heterotroph
+Parvicorbicula_socialis,consumer,ciliate or other heterotroph
+Pelagostrobilidium,consumer,ciliate or other heterotroph
+Pelagostrobilidium_morphotype1,consumer,ciliate or other heterotroph
+Phaeocystis,other_phyto,phytoplankton
+Phaeocystis_debris,artifact,non-living or unidentifiable
+Phaeocystis_single,other_phyto,phytoplankton
+Pleuronema,consumer,ciliate or other heterotroph
+Pleurosigma,diatom,diatom
+Polykrikos,dino_hetero,heterotroph
+Prorocentrum,dino_photo,phototroph
+Prorocentrum_cordatum,dino_photo,phototroph
+Prorocentrum_dentatum,dino_photo,phototroph
+Prorocentrum_micans,dino_photo,phototroph
+Prorocentrum_triestinum,dino_photo,phototroph
+Proterythropsis,dino_hetero,heterotroph (warnowiid)
+Protoperidinium,dino_hetero,heterotroph
+Pseudo-nitzschia,diatom,diatom
+Pseudo-nitzschia_TAG_2cell,diatom,diatom
+Pseudo-nitzschia_TAG_3cell,diatom,diatom
+Pseudo-nitzschia_TAG_4cell,diatom,diatom
+Pseudo-nitzschia_TAG_5cell,diatom,diatom
+Pseudo-nitzschia_TAG_6cell,diatom,diatom
+Pseudo-nitzschia_TAG_7cell,diatom,diatom
+Pseudochattonella_farcimen,other_phyto,phytoplankton
+Pyramimonas,other_phyto,phytoplankton
+Pyramimonas_longicauda,other_phyto,phytoplankton
+Pyramimonas_morphotype1,other_phyto,phytoplankton
+Rhizosolenia,diatom,diatom
+Scrippsiella,dino_photo,phototroph
+Skeletonema,diatom,diatom
+Stenosemella_morphotype1,consumer,ciliate or other heterotroph
+Stenosemella_pacifica,consumer,ciliate or other heterotroph
+Stephanopyxis,diatom,diatom
+Strombidium_capitatum,consumer,ciliate or other heterotroph
+Strombidium_conicum,consumer,ciliate or other heterotroph
+Strombidium_inclinatum,consumer,ciliate or other heterotroph
+Strombidium_morphotype1,consumer,ciliate or other heterotroph
+Strombidium_morphotype2,consumer,ciliate or other heterotroph
+Strombidium_tintinnodes,consumer,ciliate or other heterotroph
+Strombidium_wulffi,consumer,ciliate or other heterotroph
+Syracosphaera_pulchra,other_phyto,phytoplankton
+Thalassionema,diatom,diatom
+Thalassiosira,diatom,diatom
+Thalassiosira_TAG_chain,diatom,diatom
+Tiarina_fusus,consumer,ciliate or other heterotroph
+Tintinnina,consumer,ciliate or other heterotroph
+Tintinnopsis,consumer,ciliate or other heterotroph
+Tontonia_appendiculariformis,consumer,ciliate or other heterotroph
+Trichodesmium,other_phyto,phytoplankton
+Tripos_furca,dino_photo,phototroph
+Tripos_fusus,dino_photo,phototroph
+Tripos_lineatus,dino_photo,phototroph
+Tripos_muelleri,dino_photo,phototroph
+Vicicitus_globosus,other_phyto,phytoplankton
+Warnowia,dino_hetero,heterotroph (warnowiid)
+bad,artifact,non-living or unidentifiable
+bead,artifact,non-living or unidentifiable
+camera_spot,artifact,non-living or unidentifiable
+coccolithophorid,other_phyto,phytoplankton
+colony,other_phyto,phytoplankton
+detritus,artifact,non-living or unidentifiable
+detritus_transparent,artifact,non-living or unidentifiable
+fecal_pellet,artifact,non-living or unidentifiable
+fiber,artifact,non-living or unidentifiable
+fiber_TAG_external_detritus,artifact,non-living or unidentifiable
+flagellate,other_phyto,phytoplankton
+flagellate_morphotype1,other_phyto,phytoplankton
+flagellate_morphotype3,other_phyto,phytoplankton
+pennate,diatom,diatom
+pollen_spikey_dino,dino_unclear,unclear class
+unknown2,artifact,non-living or unidentifiable
