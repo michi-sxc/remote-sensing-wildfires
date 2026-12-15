@@ -5,7 +5,7 @@
 Course project for *Applied Remote Sensing in Geoscience* (Dr.-Ing. André John, TU Bergakademie Freiberg, winter semester 2026/27).  
 Public re-analysis registration on OSF: [osf.io/ghfcv](https://osf.io/ghfcv/) (project: [osf.io/936w7](https://osf.io/936w7/)).
 
-Studies done in the field show that birds respond strongly to the severity of wildfires. However, most surveys don't include more than one or a few fires. I tested whether citizen-science data from eBird, and Landsat Collection 2 burn severity maps (RdNBR) can recreate those patterns across an entire region. I did this first using the GBIF eBird extract (for small tests, because the project wasn't approved then), and then in an OSF-registered re-analysis with the complete checklists (+ important survey effort) from the eBird Basic Dataset (EBD).
+Studies done in the field show that birds respond strongly to the severity of wildfires. However, most surveys don't include more than one or a few fires. I tested whether citizen-science data from eBird and Landsat Collection 2 burn severity maps (RdNBR) can recreate those patterns across an entire region. I did this first using the GBIF eBird extract (as long as access to the eBird Basic Dataset was not yet available), and then in an OSF-registered re-analysis with complete checklists and survey effort covariates from the eBird Basic Dataset (EBD).
 
 ![Workflow and study design](figures/f0_workflow.png)
 
@@ -13,10 +13,10 @@ Studies done in the field show that birds respond strongly to the severity of wi
 
 ## Main takeaways
 
-- **Burn vs. surrounding ring (H1 / E1):** In burned areas, the number of open country birds goes up and the number of canopy birds goes down compared to the 2-10 km ring.(complete checklists against a forested, elevation-matched ring: OR **2.6** for open-country, **0.60** for canopy; both survive Holm correction).
-- **Local severity within burns (H3 / E2 / E3):** Open-country records rise much more at high- than low-severity sites within the same fire. (OR **2.8** on the prespecified class map; OR **13** on the stricter 270 m field-calibrated map with complete checklists). The open-country effect also stands true in places that have been birded both before and after fire.
-- **Map accuracy matters:** The class map is off by about **16-39%** in terms of the local open-country effect (SIMEX). Auditing the 1999-2013 FIRESEV plots also showed 1,208 plots from the eastern US (mostly same-year initial assessments) mixed into the USFS map service; if you limit the data to the western US extended-assessment plots, the transfer $R^2$ on the 2014-2017 Picotte plots goes up from 0.36 to 0.42.
-- **Beyond the focal groups (H4 & field comparison):** For the 114 non focal-species, fire responses go up with AVONET habitat openness ($\rho = +0.40$, mostly due to fewer dense-forest species), and 45 species are similar to the ones in the Fontaine & Kennedy (2012) field meta-analysis ($\rho = +0.48$).
+- **Burn vs. surrounding ring (H1 / E1):** In burned areas, the number of open-country birds goes up and the number of canopy birds goes down compared to the 2–10 km ring (complete checklists against a forested, elevation-matched ring: OR **2.6** for open-country, **0.60** for canopy; both survive Holm correction).
+- **Local severity within burns (H3 / E2 / E3):** Open-country records rise much more at high- than low-severity sites within the same fire (OR **2.8** on the prespecified class map; OR **13** on the stricter 270 m field-calibrated map with complete checklists). The open-country effect also stands true at sites surveyed both before and after fire.
+- **Map accuracy matters:** The class map is attenuated by about **16–39%** for the local open-country effect (SIMEX). Auditing the 1999–2013 FIRESEV plots also showed 1,208 plots from the eastern US (mostly same-year initial assessments) mixed into the USFS map service; restricting calibration to western US extended-assessment plots raises the transfer $R^2$ on the 2014–2017 Picotte plots from 0.36 to 0.42.
+- **Beyond the focal groups (H4 & field comparison):** For the 114 non-focal species, fire responses increase with AVONET habitat openness ($\rho = +0.40$, mostly due to fewer dense-forest species), and 45 species correlate with the Fontaine & Kennedy (2012) field meta-analysis ($\rho = +0.48$).
 - **What testing did *not* prove:** The overall high-severity share of a fire wasn't a good predictor of its bird response (H2 / E4), and the canopy decline with local severity within burns (H3 / E2) hasn't been confirmed yet. This is probably because of pre-fire fluctuations on the class map and the dependence on conditioning on post-fire checklist richness in EBD.
 
 ---
@@ -30,7 +30,7 @@ The repo contains the re-compiled working scripts. Python (`analysis/py/`) does 
 | `analysis/reproduce.py` | Top-level script that runs all the calculations done for the project in order. |
 | `analysis/py/` | Python pipeline: `api.py` (all external API calls), `build.py`, `birds.py`, `severity.py`, `spatial.py`, `ebd.py`, `checks.py`, `figures.py`. |
 | `analysis/r/` | Statistical models (`common.R`, `h3h4.R`, `confirm_test.R`, `r2_stats.R`, `predict.R`, `lit_compare.R`, `phylo.R`, `map_error.R`, `ebd.R`). |
-| `figures/report/` | Report figures (300 dpi PNG + PDF) generated by `analysis/py/figures.py`. |
+| `figures/` | Report figures (300 dpi PNG + PDF) generated by `analysis/py/figures.py`. |
 ---
 
 ## Quick start
@@ -40,25 +40,25 @@ The repo contains the re-compiled working scripts. Python (`analysis/py/`) does 
   ```bash
   pip install -r requirements.txt
   ```
-- **R 4.5.2** (just optional for the R cross-check layer) with packages: `data.table`, `jsonlite`, `metafor`, `bife`, `ape`, `nlme`, `readxl`, `sf`, `terra`.
+- **R 4.5.2** (optional cross-check layer) with packages: `data.table`, `jsonlite`, `metafor`, `bife`, `ape`, `nlme`, `readxl`, `sf`, `terra`.
 
 ### Running the pipeline
-Right after cloning, the default command replays the stored result logs and runs the fast checks:
+The raw satellite images and bird data are not included in the repo. Therefore, after cloning, only the unit tests run via `checks.py tests`. The `reproduce.py` script displays saved logs. If you want to recalculate everything, you can send me a mail for the data!
 
 ```bash
-python analysis/reproduce.py            # quick check + already stored logs
-RERUN=1 python analysis/reproduce.py    # recalculate python steps + some quick R stats from frozen tables
-SLOW=1 python analysis/reproduce.py     # also run slow R steps (S1, 50-draw SIMEX, full EBD), but REALLY slow though
+python analysis/py/checks.py tests      # standalone unit tests (no external data needed)
+python analysis/reproduce.py            # replay stored logs (or run available steps)
+RERUN=1 python analysis/reproduce.py    # recalculate Python steps + fast R stats from frozen tables
+SLOW=1 python analysis/reproduce.py     # also run slow R steps (S1, 50-draw SIMEX, full EBD)
 ```
 
-Alternatively, the individual modules can be run independently as well:
+If you have the original processed data, you can run those files individually as well:
 
 ```bash
-python analysis/py/checks.py tests      # Unit tests (testing the core estimators)
 python analysis/py/birds.py test3       # H3 local-severity model
 python analysis/py/severity.py accuracy # CBI confusion matrices & disagreement
 python analysis/py/spatial.py t1        # near vs. far ring check
-Rscript analysis/r/h3h4.R test3         # R port of H3; not really necessary- I just had some weird bugs in the py
+Rscript analysis/r/h3h4.R test3         # R cross-check for H3 from Python
 ```
 
 > **Windows note:** Found out when testing that GDAL, PROJ, and curl can fail when the repo sits inside a folder path with non-ASCII characters (like `ö`). If raster reads fail, set `PROJ_DATA`, `GDAL_DATA`, `GDAL_CURL_CA_BUNDLE`, `CURL_CA_BUNDLE`, and `SSL_CERT_FILE` to copies in a plain ASCII path.
