@@ -42,7 +42,9 @@ def show(path, patterns):
     if not path.exists():
         print(f"   no log yet: {path.relative_to(ROOT)}")
         return
-    lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+    raw = path.read_bytes()
+    enc = "utf-16" if raw.startswith((b"\xff\xfe", b"\xfe\xff")) else "utf-8" # late fix BOM autodetection
+    lines = raw.decode(enc, errors="replace").splitlines()
     noise = ("was built under R version", "Loading required package", "Warning message", "`summarise()`")
     lines = [l for l in lines if not any(n in l for n in noise)]
     if patterns:
@@ -81,17 +83,22 @@ def py(script, *args, log, patterns=(), slow=False, needs_data=True):
 
 
 def r(script, *args, log, patterns=(), slow=False):
+    log_path = RLOGS / log
     if slow and not SLOW:
-        show(RLOGS / log, patterns)
+        show(log_path, patterns)
+        return
+    if log_path.exists() and not RERUN:
+        print(f"   stored: {script} {' '.join(map(str, args))}")
+        show(log_path, patterns)
         return
     if RSCRIPT is None:
         print(f"   skipped (Rscript not found): {script} {' '.join(map(str, args))}")
         return
-    run([RSCRIPT, str(RDIR / script), *map(str, args)], RLOGS / log, patterns, force=RERUN, needs_data=True)
+    run([RSCRIPT, str(RDIR / script), *map(str, args)], log_path, patterns, force=RERUN, needs_data=True)
 
 
 print("Python, merged files")
-py("checks.py", "tests", log="checks_tests.txt", patterns=("PASS", "passed"), needs_data=False)
+py("checks.py", "tests", log="checks_tests.txt", patterns=("PASS", "passed"), needs_data=False) if HAS_DATA else run([PY, str(ANALYSIS / "checks.py"), "tests"], PLOGS / "checks_tests.txt", ("PASS", "passed"), force=True, needs_data=False)
 py("birds.py", "test3", log="birds_test3.txt", patterns=("H3 open", "H3 canopy", "high_after", "V3 placebo", "->"))
 py("birds.py", "test4", log="birds_test4.txt", patterns=("H4:", "Spearman", "median response", "without wetland"))
 py("birds.py", "confirm", log="birds_confirm.txt", patterns=("fires listed", "evaluable", "H1", "H2", "V1", "V2", "VERDICT"))
@@ -123,3 +130,4 @@ r("map_error.R", "simex", "primary", "50", log="map_simex.txt", patterns=("prima
 r("ebd.R", "run", log="ebd.txt", patterns=("Linkage", "open, matched ring", "canopy, matched ring", "open: high_after", "canopy: high_after", "E1:", "E2:", "E3:", "E4:", "Holm"), slow=True)
 
 print("\ndone")
+
