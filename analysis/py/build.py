@@ -79,18 +79,27 @@ def nbr_stack(items, crs, tf, w, h):
     from rasterio.vrt import WarpedVRT
     out = []
     for it in items:
-        try:
-            a = {}
-            for b in ("qa_pixel", "nir08", "swir22"):
-                with rasterio.open(sign(it.assets[b].href)) as src, WarpedVRT(src, crs=crs, transform=tf, width=w, height=h,
-                                                                                 resampling=Resampling.nearest, nodata=0) as v:
-                    a[b] = v.read(1)
-            ok = (a["qa_pixel"] != 0) & (a["qa_pixel"] & 1 == 0) & (a["qa_pixel"] & BAD == 0)
-            n, s = a["nir08"] * 2.75e-5 - 0.2, a["swir22"] * 2.75e-5 - 0.2
-            with np.errstate(all="ignore"):
-                out.append(np.where(ok & (n + s > 0), (n - s) / (n + s), np.nan))
-        except Exception as exc:
-            print("skip", it.id, str(exc)[:80], flush=True)
+        a = None
+        for attempt in range(5):
+            try:
+                tmp = {}
+                for b in ("qa_pixel", "nir08", "swir22"):
+                    with rasterio.open(sign(it.assets[b].href)) as src, WarpedVRT(src, crs=crs, transform=tf, width=w, height=h,
+                                                                                     resampling=Resampling.nearest, nodata=0) as v:
+                        tmp[b] = v.read(1)
+                a = tmp
+                break
+            except Exception as exc:
+                if attempt == 4:
+                    print(f"WARN skip {it.id} after 5 attempts: {str(exc)[:100]}", flush=True)
+                else:
+                    time.sleep(5 * (attempt + 1))
+        if a is None:
+            continue
+        ok = (a["qa_pixel"] != 0) & (a["qa_pixel"] & 1 == 0) & (a["qa_pixel"] & BAD == 0)
+        n, s = a["nir08"] * 2.75e-5 - 0.2, a["swir22"] * 2.75e-5 - 0.2
+        with np.errstate(all="ignore"):
+            out.append(np.where(ok & (n + s > 0), (n - s) / (n + s), np.nan))
     if not out:
         return np.full((h, w), np.nan)
     with np.errstate(all="ignore"):
@@ -98,6 +107,7 @@ def nbr_stack(items, crs, tf, w, h):
 
 
 def cbi():
+    # this is deprecated and not used anymore use severity.py instead plots for validated CBI extraction.
     from pyproj import Transformer
     from rasterio.transform import from_origin
     cat = catalog()
@@ -265,18 +275,6 @@ def birds():
 
 # confirmation stage helpers
 
-
-import json
-import os
-import sys
-import time
-from concurrent.futures import ThreadPoolExecutor
-from pathlib import Path
-
-import pandas as pd
-
-
-sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 PILOT = Path(__file__).resolve().parents[2] / "data" / "processed" / "fire_pilot"
 
 
