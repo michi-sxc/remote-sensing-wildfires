@@ -304,8 +304,8 @@ def test4():
     print(f"   without wetland and marine species ({int(nw.sum())}): Spearman {spearmanr(resp[nw], tt.loc[nw, 'Habitat.Density'])[0]:+.3f}")
     s = pd.DataFrame({"name": tt.name, "response": resp, "fires": n, "density": tt["Habitat.Density"], "habitat": tt.Habitat}).sort_values("response")
     s.to_csv(H3_OUT / "h4_species.csv")
-    print("   strongest declines:", "; ".join(f"{r.name} {r.response:+.2f}" for _, r in s.head(8).iterrows()))
-    print("   strongest increases:", "; ".join(f"{r.name} {r.response:+.2f}" for _, r in s.tail(8).iloc[::-1].iterrows()))
+    print("   strongest declines:", "; ".join(f"{r['name']} {r.response:+.2f}" for _, r in s.head(8).iterrows()))
+    print("   strongest increases:", "; ".join(f"{r['name']} {r.response:+.2f}" for _, r in s.tail(8).iloc[::-1].iterrows()))
 
 
 def h3_selftest():
@@ -881,7 +881,7 @@ def analyse(c, outcome, rng, label=None, placebo=True):
     res["logloss_skill"] = 1 - log_loss(ok[outcome], ok.p_full) / log_loss(ok[outcome], ok.p_base)
     print(f"{label}: eligible fires {len(fa)} ({int(fa.n.sum())} after-fire checklists); mean within-fire AUC baseline "
           f"{res['auc_base']:.3f}, full {res['auc_full']:.3f}; gain {m:+.4f} (95% {lo:+.4f} to {hi:+.4f}) -> "
-          f"{'PREDICTIVE VALUE' if lo > 0 else 'no predictive value shown'} ({size_word(m)})")
+          f"{'PREDICTIVE VALUE' if (lo > 0 and m >= 0.02) else 'no predictive value shown'} ({size_word(m)})")
     print(f"   pooled out-of-fold AUC {res['pooled_auc_base']:.3f} -> {res['pooled_auc_full']:.3f}; log-loss skill "
           f"{res['logloss_skill']:+.4f}")
     if placebo:
