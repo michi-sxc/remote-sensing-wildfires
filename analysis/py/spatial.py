@@ -304,7 +304,7 @@ def h1_verdict(label, r_open, r_can, min_fires=None):
     if min_fires and r_open[3] < min_fires:
         print(f"   -> INCONCLUSIVE (sample: {r_open[3]} fires, fewer than {min_fires})")
         return None
-    ok = r_open[1] > 0 and r_can[0] < 0
+    ok = r_open[1] > 0 and r_can[2] < 0
     print(f"   -> {'HOLDS' if ok else 'DOES NOT HOLD'}")
     return ok
 
@@ -597,7 +597,7 @@ def traj():
         fy = int(f["properties"]["year"])
         for k in range(1, len(yrs)):
             for c, cname in enumerate(("low", "moderate", "high")):
-                m = inside & (cls == c) & np.isfinite(s1)
+                m = inside & (cls == c) & np.isfinite(s1) & (np.abs(nbr[0]) >= WATER)
                 if m.sum() < 20:
                     continue
                 rec = {"fire": fid, "set": f["properties"]["src"], "class": cname, "since": int(yrs[k] - fy), "cells": int(m.sum())}
