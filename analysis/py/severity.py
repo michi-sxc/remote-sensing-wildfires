@@ -416,7 +416,7 @@ def stack(items, crs, tf, w, h):
             if co is not None and it.properties["platform"] in R1_OLD:
                 n, s = co["nir"][0] + co["nir"][1] * n0, co["swir"][0] + co["swir"][1] * s0
             with np.errstate(all="ignore"):
-                out[k].append(np.where(ok & (n0 + s0 > 0), (n - s) / (n + s), np.nan).astype(np.float32))
+                out[k].append(np.where(ok & (n + s > 0), (n - s) / (n + s), np.nan).astype(np.float32))
     with np.errstate(all="ignore"):
         return {k: (np.nanmedian(v, axis=0) if v else np.full((h, w), np.nan, np.float32)) for k, v in out.items()}, plats
 
@@ -481,7 +481,7 @@ def index(pre, post, name, offset):
 
 
 def test():
-# rerun everything with every index/offset/harmonization combo. gave weird results, still TESTING
+    # Rerun H2 and H3 across every index/offset/harmonization combination.
     from pyproj import Transformer
     from rasterio.features import geometry_mask
     from scipy.stats import spearmanr
@@ -499,7 +499,7 @@ def test():
     for fid, k in c.groupby("fire_id"):
         t0, _, t2, _, t4, t5 = z[fid]["tf"]
         x, y = Transformer.from_crs(4326, int(z[fid]["epsg"]), always_xy=True).transform(k.lon.to_numpy(), k.lat.to_numpy())
-        c.loc[k.index, "col"], c.loc[k.index, "row"] = ((x - t2) / t0).astype(int), ((y - t5) / t4).astype(int)
+        c.loc[k.index, "col"], c.loc[k.index, "row"] = np.floor((x - t2) / t0).astype(int), np.floor((y - t5) / t4).astype(int)
     deltas = pd.read_csv(R1_CONF / "confirm_deltas.csv", index_col=0)
     masks = {}
     for fid in deltas.index.intersection(list(z)):
